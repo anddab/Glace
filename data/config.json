@@ -1,0 +1,113 @@
+{
+  "sito": {
+    "nome": "Glace",
+    "sottotitolo": "Pasticceria artigianale",
+    "descrizione": "Cornetti sfornati ogni mattina, dolci della tradizione e torte su ordinazione.",
+    "logo": "assets/img/logo.svg",
+    "indirizzo": "Via G. Garibaldi 105, 65029 Torre De' Passeri (PE), Italia",
+    "telefono": "+39 345 685 0525",
+    "email": "",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Via+G.+Garibaldi+105+65029+Torre+De'+Passeri+PE"
+  },
+  "sezioni": [
+    {
+      "id": "calendario",
+      "visibile": true
+    },
+    {
+      "id": "galleria",
+      "visibile": true
+    },
+    {
+      "id": "instagram",
+      "visibile": true
+    }
+  ],
+  "orari": {
+    "1": [],
+    "2": [
+      {
+        "apre": "06:00",
+        "chiude": "13:00"
+      },
+      {
+        "apre": "16:00",
+        "chiude": "19:00"
+      }
+    ],
+    "3": [
+      {
+        "apre": "06:00",
+        "chiude": "13:00"
+      },
+      {
+        "apre": "16:00",
+        "chiude": "19:00"
+      }
+    ],
+    "4": [
+      {
+        "apre": "06:00",
+        "chiude": "13:00"
+      },
+      {
+        "apre": "16:00",
+        "chiude": "19:00"
+      }
+    ],
+    "5": [
+      {
+        "apre": "06:00",
+        "chiude": "13:00"
+      },
+      {
+        "apre": "16:00",
+        "chiude": "19:00"
+      }
+    ],
+    "6": [
+      {
+        "apre": "06:00",
+        "chiude": "13:00"
+      },
+      {
+        "apre": "16:00",
+        "chiude": "19:00"
+      }
+    ],
+    "0": [
+      {
+        "apre": "07:00",
+        "chiude": "13:00"
+      }
+    ]
+  },
+  "giorniSpeciali": [],
+  "prenotazioni": {
+    "whatsapp": "393456850525",
+    "minimoPezzi": 5,
+    "anticipoOre": 12,
+    "intervalloMinuti": 15,
+    "tipi": [
+      "Classico",
+      "Integrale",
+      "Vegano"
+    ],
+    "gusti": [
+      "Vuoto",
+      "Crema",
+      "Cioccolato",
+      "Pistacchio",
+      "Albicocca",
+      "Frutti di bosco",
+      "Miele",
+      "Nutella"
+    ]
+  },
+  "instagram": {
+    "username": "pasticceriaglace",
+    "feedUrl": "",
+    "post": []
+  },
+  "galleria": []
+}

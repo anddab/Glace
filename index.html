@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Glace · Pasticceria</title>
+  <meta name="description" content="Pasticceria artigianale: orari, calendario delle aperture e prenotazione cornetti via WhatsApp.">
+  <meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16120f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    // Applica il tema prima del rendering per evitare il "lampo" di colore
+    (function () {
+      try {
+        var t = localStorage.getItem('tema');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro';
+        document.documentElement.dataset.tema = t;
+      } catch (e) { document.documentElement.dataset.tema = 'chiaro'; }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata" id="testata">
+    <div class="testata__barra">
+      <a class="logo" href="./" aria-label="Home">
+        <img id="logo" src="assets/img/logo.svg" alt="Glace Pasticceria" width="320" height="120">
+      </a>
+      <div class="testata__azioni">
+        <button class="icona-btn" id="btnTema" type="button" aria-label="Cambia tema chiaro/scuro">
+          <svg class="ico-sole" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+          <svg class="ico-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+        <button class="icona-btn menu-btn" id="btnMenu" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="menu" id="menu" aria-label="Menu principale">
+      <ul>
+        <li><a href="#calendario">Calendario</a></li>
+        <li><a href="#prenota">Prenota cornetti</a></li>
+        <li><a href="#galleria">Galleria</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenuto">
+    <section class="intro">
+      <p class="intro__sotto" id="introSotto">Pasticceria artigianale</p>
+      <h1 class="intro__titolo" id="introTitolo">Buongiorno, dolcemente.</h1>
+      <p class="intro__testo" id="introTesto"></p>
+      <p class="stato-oggi" id="statoOggi" aria-live="polite"></p>
+    </section>
+
+    <div id="sezioni">
+      <!-- Calendario + prenotazione -->
+      <section class="blocco" id="calendario" data-sezione="calendario">
+        <div class="due-colonne">
+          <div class="scheda">
+            <h2 class="scheda__titolo">Aperture</h2>
+            <div class="cal" id="cal">
+              <div class="cal__testa">
+                <button class="icona-btn" id="calPrec" type="button" aria-label="Mese precedente">‹</button>
+                <h3 class="cal__mese" id="calMese" aria-live="polite"></h3>
+                <button class="icona-btn" id="calSucc" type="button" aria-label="Mese successivo">›</button>
+              </div>
+              <div class="cal__settimana" aria-hidden="true">
+                <span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span>
+              </div>
+              <div class="cal__griglia" id="calGriglia" role="grid"></div>
+              <ul class="cal__legenda">
+                <li><i class="pallino aperto"></i>Aperto</li>
+                <li><i class="pallino chiuso"></i>Chiuso</li>
+                <li><i class="pallino evento"></i>Evento / orario speciale</li>
+              </ul>
+            </div>
+            <div class="giorno" id="giornoDettaglio" aria-live="polite"></div>
+          </div>
+
+          <div class="scheda" id="prenota">
+            <h2 class="scheda__titolo">Prenota i cornetti</h2>
+            <p class="nota" id="regolaPrenotazione"></p>
+            <form id="formPrenota" novalidate>
+              <div class="campo">
+                <label for="pNome">Nome e cognome</label>
+                <input id="pNome" name="nome" autocomplete="name" required>
+              </div>
+              <div class="campo">
+                <label for="pTel">Il tuo numero di telefono</label>
+                <input id="pTel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="es. 333 123 4567">
+              </div>
+
+              <fieldset class="campo">
+                <legend>Gusti <small>(puoi sceglierne più di uno)</small></legend>
+                <div class="chip-lista" id="gustiLista"></div>
+                <div class="campo campo--altro" id="altroBox" hidden>
+                  <label for="pAltro">Quale gusto?</label>
+                  <input id="pAltro" placeholder="Scrivi il gusto che desideri">
+                </div>
+              </fieldset>
+
+              <div class="ordine" id="ordineRighe" aria-live="polite"></div>
+              <p class="totale" id="totalePezzi"></p>
+
+              <div class="campo-riga">
+                <div class="campo">
+                  <label for="pData">Giorno di ritiro</label>
+                  <input id="pData" type="date" required>
+                </div>
+                <div class="campo">
+                  <label for="pOra">Orario di ritiro</label>
+                  <select id="pOra" required></select>
+                </div>
+              </div>
+              <div class="campo">
+                <label for="pNote">Note <small>(facoltative)</small></label>
+                <textarea id="pNote" rows="2"></textarea>
+              </div>
+
+              <p class="errore" id="erroreForm" role="alert"></p>
+              <button class="btn btn--wa" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
+                Invia la prenotazione su WhatsApp
+              </button>
+              <p class="nota nota--piccola">Si aprirà WhatsApp con il messaggio già pronto: ti basterà premere invia.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Galleria -->
+      <section class="blocco" id="galleria" data-sezione="galleria">
+        <h2 class="blocco__titolo">Dal nostro laboratorio</h2>
+        <div class="carosello" id="carosello">
+          <div class="carosello__binario" id="caroselloBinario" tabindex="0" aria-label="Galleria immagini"></div>
+          <button class="carosello__freccia carosello__freccia--sx icona-btn" id="carPrec" type="button" aria-label="Immagine precedente">‹</button>
+          <button class="carosello__freccia carosello__freccia--dx icona-btn" id="carSucc" type="button" aria-label="Immagine successiva">›</button>
+          <div class="carosello__punti" id="caroselloPunti"></div>
+        </div>
+        <p class="vuoto" id="galleriaVuota" hidden>Presto nuove foto dal laboratorio.</p>
+      </section>
+
+      <!-- Instagram -->
+      <section class="blocco" id="instagram" data-sezione="instagram">
+        <h2 class="blocco__titolo">Su Instagram</h2>
+        <div class="ig" id="igContenuto"></div>
+        <p class="centro"><a class="btn btn--contorno" id="igLink" href="https://instagram.com" target="_blank" rel="noopener">Seguici su Instagram</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="piede" id="contatti">
+    <div class="piede__griglia">
+      <div>
+        <img class="piede__logo logo-img" src="assets/img/logo.svg" alt="" width="160" height="60" id="logoPiede">
+      </div>
+      <div>
+        <h2>Dove siamo</h2>
+        <p id="fIndirizzo"></p>
+        <p><a id="fTelefono" href="#"></a></p>
+        <p><a id="fEmail" href="#"></a></p>
+      </div>
+      <div>
+        <h2>Orari</h2>
+        <dl class="orari-tab" id="fOrari"></dl>
+      </div>
+    </div>
+    <p class="piede__fondo">© <span id="anno"></span> <span id="fNome">Glace</span></p>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
