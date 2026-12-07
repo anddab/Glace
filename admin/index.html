@@ -1,149 +1,116 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-base="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Glacé · pannello</title>
   <meta name="robots" content="noindex, nofollow">
-  <title>Amministrazione · Glace</title>
+  <meta name="theme-color" content="#F5F0E8">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('tema');
-        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro';
-        document.documentElement.dataset.tema = t;
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=2">
-  <link rel="stylesheet" href="admin.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
+  <link rel="stylesheet" href="../assets/css/componenti.css?v=3">
+  <link rel="stylesheet" href="admin.css?v=3">
 </head>
 <body class="admin">
-  <header class="a-testata">
-    <a href="../" class="a-logo"><img id="logo" src="../assets/img/logo.svg" alt="Torna al sito"></a>
-    <span class="a-titolo">Amministrazione</span>
-    <div class="a-azioni">
-      <button class="icona-btn" id="btnTema" type="button" aria-label="Cambia tema">
-        <svg class="ico-sole" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
-        <svg class="ico-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
-      </button>
-      <button class="btn btn--piccolo" id="btnEsci" type="button" hidden>Esci</button>
-    </div>
-  </header>
-
   <!-- Accesso -->
-  <section class="a-accesso scheda" id="accesso">
-    <h1 class="scheda__titolo">Accedi</h1>
-    <p class="nota">Le modifiche vengono salvate direttamente nel repository GitHub del sito e diventano visibili dopo circa un minuto.
-      Il codice di accesso resta salvato solo su questo dispositivo.</p>
-    <form id="formAccesso">
-      <div class="campo"><label for="aToken">Codice di accesso (token GitHub)</label>
-        <input id="aToken" type="password" autocomplete="current-password" required></div>
-      <details class="a-avanzate">
-        <summary>Impostazioni repository</summary>
-        <div class="campo-riga">
-          <div class="campo"><label for="aOwner">Utente GitHub</label><input id="aOwner" autocomplete="off"></div>
-          <div class="campo"><label for="aRepo">Repository</label><input id="aRepo" autocomplete="off"></div>
-        </div>
-        <div class="campo"><label for="aBranch">Branch</label><input id="aBranch" value="main" autocomplete="off"></div>
-      </details>
-      <p class="errore" id="erroreAccesso" role="alert"></p>
-      <button class="btn btn--primario" type="submit">Entra</button>
+  <div class="a-accesso" id="accesso" hidden>
+    <form class="a-scheda-accesso" id="formAccesso">
+      <span class="a-marchio">glacé <span>admin</span></span>
+      <h1>Accedi al pannello</h1>
+      <p class="testo-2" id="testoAccesso">Ti mandiamo un link via email: niente password da ricordare.</p>
+      <label class="campo">Email <input type="email" id="email" autocomplete="email" required placeholder="nome@esempio.it"></label>
+      <button class="btn btn--grande" type="submit" id="btnLink">Inviami il link di accesso</button>
+      <p class="a-messaggio" id="msgAccesso" role="status"></p>
     </form>
-  </section>
+  </div>
 
   <!-- Pannello -->
   <div class="a-pannello" id="pannello" hidden>
-    <nav class="a-schede" id="schede" role="tablist">
-      <button role="tab" data-tab="generale" aria-selected="true">Generale</button>
-      <button role="tab" data-tab="orari">Orari</button>
-      <button role="tab" data-tab="speciali">Chiusure ed eventi</button>
-      <button role="tab" data-tab="prenotazioni">Prenotazioni</button>
-      <button role="tab" data-tab="galleria">Galleria</button>
-      <button role="tab" data-tab="instagram">Instagram</button>
-      <button role="tab" data-tab="sezioni">Sezioni home</button>
-    </nav>
+    <aside class="a-lato">
+      <span class="a-marchio">glacé <span>admin</span></span>
+      <nav class="a-schede" id="schede" aria-label="Sezioni del pannello">
+        <button type="button" data-scheda="ordini" aria-current="page"><span>Prenotazioni</span><span id="nOrdini"></span></button>
+        <button type="button" data-scheda="orari"><span>Orari e chiusure</span></button>
+        <button type="button" data-scheda="foto"><span>Foto</span><span id="nFoto"></span></button>
+        <button type="button" data-scheda="gusti"><span>Gusti e regole</span></button>
+      </nav>
+      <div class="a-lato__fondo">
+        <a href="../" target="_blank" rel="noopener">Vedi il sito</a>
+        <button type="button" id="btnEsci">Esci</button>
+      </div>
+    </aside>
 
-    <main class="a-contenuto">
-      <!-- Generale -->
-      <section class="scheda" data-pannello="generale">
-        <h2 class="scheda__titolo">Informazioni generali</h2>
-        <div class="campo"><label>Nome</label><input data-k="sito.nome"></div>
-        <div class="campo"><label>Sottotitolo (piccolo, sopra il titolo)</label><input data-k="sito.sottotitolo"></div>
-        <div class="campo"><label>Titolo di benvenuto</label><input data-k="sito.titolo" placeholder="Buongiorno, dolcemente."></div>
-        <div class="campo"><label>Descrizione</label><textarea data-k="sito.descrizione" rows="3"></textarea></div>
-        <div class="campo"><label>Indirizzo</label><input data-k="sito.indirizzo"></div>
-        <div class="campo-riga">
-          <div class="campo"><label>Telefono</label><input data-k="sito.telefono" type="tel"></div>
-          <div class="campo"><label>Email</label><input data-k="sito.email" type="email"></div>
+    <main class="a-main">
+      <section data-pannello="ordini">
+        <div class="a-testa">
+          <div><h1>Registro prenotazioni</h1><p class="testo-2">Copia di ogni messaggio inviato dal sito. Il cliente conferma su WhatsApp: qui vedi cosa preparare.</p></div>
+          <div class="segmenti" id="filtro" role="group" aria-label="Periodo">
+            <button type="button" data-f="domani" aria-pressed="true">Domani</button>
+            <button type="button" data-f="settimana" aria-pressed="false">7 giorni</button>
+            <button type="button" data-f="tutte" aria-pressed="false">Tutte</button>
+          </div>
         </div>
-        <h3>Logo</h3>
-        <p class="nota">Carica il logo <strong>nero su sfondo trasparente</strong> (SVG o PNG): in modalità notte diventa bianco automaticamente.</p>
-        <div class="a-logo-anteprima"><img id="anteprimaLogo" alt="Logo attuale"></div>
-        <label class="btn btn--contorno a-file">Cambia logo<input type="file" id="fileLogo" accept="image/svg+xml,image/png,image/webp" hidden></label>
-      </section>
-
-      <!-- Orari -->
-      <section class="scheda" data-pannello="orari" hidden>
-        <h2 class="scheda__titolo">Orari settimanali</h2>
-        <p class="nota">Lascia vuota la seconda fascia se l'orario è continuato.</p>
-        <div id="orariSettimana"></div>
-      </section>
-
-      <!-- Giorni speciali -->
-      <section class="scheda" data-pannello="speciali" hidden>
-        <h2 class="scheda__titolo">Chiusure, ferie ed eventi</h2>
-        <p class="nota">Per un singolo giorno metti la stessa data in "dal" e "al". Se il giorno è aperto e lasci vuoti gli orari, valgono quelli settimanali.</p>
-        <div id="listaSpeciali" class="a-lista"></div>
-        <button class="btn btn--contorno" id="aggiungiSpeciale" type="button">+ Aggiungi giorno o periodo</button>
-      </section>
-
-      <!-- Prenotazioni -->
-      <section class="scheda" data-pannello="prenotazioni" hidden>
-        <h2 class="scheda__titolo">Prenotazione cornetti</h2>
-        <div class="campo"><label>Numero WhatsApp della pasticceria (con prefisso, es. 39333…)</label><input data-k="prenotazioni.whatsapp" inputmode="numeric"></div>
-        <div class="campo-riga">
-          <div class="campo"><label>Pezzi minimi per obbligo di prenotazione</label><input data-k="prenotazioni.minimoPezzi" type="number" min="1"></div>
-          <div class="campo"><label>Ore di anticipo richieste</label><input data-k="prenotazioni.anticipoOre" type="number" min="0"></div>
+        <div class="a-numeri">
+          <div class="card"><span class="testo-2">Prenotazioni</span><strong id="sPren">–</strong></div>
+          <div class="card"><span class="testo-2">Cornetti da preparare</span><strong id="sPezzi">–</strong></div>
+          <div class="card a-tinta"><span>Gusto più richiesto</span><strong id="sGusto">–</strong></div>
         </div>
-        <div class="campo"><label>Intervallo orari di ritiro (minuti)</label>
-          <select data-k="prenotazioni.intervalloMinuti"><option>10</option><option>15</option><option>30</option><option>60</option></select></div>
-        <div class="campo"><label>Gusti (uno per riga)</label><textarea data-k="prenotazioni.gusti" data-lista rows="8"></textarea></div>
-        <div class="campo"><label>Tipi di impasto (uno per riga, lascia vuoto per non chiederlo)</label><textarea data-k="prenotazioni.tipi" data-lista rows="4"></textarea></div>
+        <div class="a-tabella">
+          <table>
+            <thead><tr><th>Ritiro</th><th>Nome</th><th>Ordine</th><th class="dx">Pezzi</th><th>Stato</th></tr></thead>
+            <tbody id="righeOrdini"></tbody>
+          </table>
+        </div>
       </section>
 
-      <!-- Galleria -->
-      <section class="scheda" data-pannello="galleria" hidden>
-        <h2 class="scheda__titolo">Galleria (carosello)</h2>
-        <p class="nota">Le foto vengono ridimensionate e alleggerite automaticamente prima del caricamento.</p>
-        <label class="btn btn--primario a-file">+ Aggiungi foto<input type="file" id="fileGalleria" accept="image/*" multiple hidden></label>
-        <p class="nota" id="statoUpload" aria-live="polite"></p>
-        <div id="listaGalleria" class="a-galleria"></div>
+      <section data-pannello="orari" hidden>
+        <div class="a-testa"><h1>Orari e chiusure</h1></div>
+        <div class="a-blocco" id="orariSettimana"></div>
+        <div class="a-blocco">
+          <div class="a-testa"><h2>Giorni speciali</h2><button class="btn" type="button" id="aggiungiSpeciale">Aggiungi chiusura o evento</button></div>
+          <p class="testo-2">Ferie, festività o orari diversi. La nota compare nel calendario della home.</p>
+          <div id="listaSpeciali"></div>
+        </div>
       </section>
 
-      <!-- Instagram -->
-      <section class="scheda" data-pannello="instagram" hidden>
-        <h2 class="scheda__titolo">Instagram</h2>
-        <div class="campo"><label>Nome utente Instagram</label><input data-k="instagram.username" placeholder="es. glacepasticceria"></div>
-        <div class="campo"><label>Indirizzo del feed automatico (facoltativo)</label><input data-k="instagram.feedUrl" placeholder="https://feeds.behold.so/…">
-          <small>Crea un feed gratuito su behold.so collegando l'account Instagram e incolla qui l'indirizzo "JSON feed URL": gli ultimi post si aggiorneranno da soli.</small></div>
-        <div class="campo"><label>Oppure: link di singoli post da mostrare (uno per riga)</label>
-          <textarea data-k="instagram.post" data-lista rows="5" placeholder="https://www.instagram.com/p/…"></textarea></div>
+      <section data-pannello="foto" hidden>
+        <div class="a-testa"><h1>Foto</h1></div>
+        <label class="a-carica">
+          <strong>Carica foto dal telefono o dal computer</strong>
+          <span class="btn">Scegli foto</span>
+          <input type="file" id="fileFoto" accept="image/*" multiple class="sr">
+          <span class="testo-2">Le ridimensioniamo noi. Compaiono nella griglia "Su Instagram" della home al posto delle foto di esempio.</span>
+        </label>
+        <p class="a-messaggio" id="msgFoto" role="status"></p>
+        <div class="a-foto" id="listaFoto"></div>
       </section>
 
-      <!-- Sezioni -->
-      <section class="scheda" data-pannello="sezioni" hidden>
-        <h2 class="scheda__titolo">Ordine delle sezioni nella home</h2>
-        <div id="listaSezioni" class="a-lista"></div>
+      <section data-pannello="gusti" hidden>
+        <div class="a-testa"><h1>Gusti e regole</h1></div>
+        <div class="a-blocco a-griglia">
+          <label class="campo">Impasti <small>Uno per riga.</small><textarea data-k="prenotazioni.tipi" data-lista rows="4"></textarea></label>
+          <label class="campo">Gusti <small>Uno per riga, nell'ordine in cui compaiono.</small><textarea data-k="prenotazioni.gusti" data-lista rows="9"></textarea></label>
+        </div>
+        <div class="a-blocco a-griglia">
+          <label class="campo">Numero WhatsApp <small>Con prefisso, solo cifre: es. 393456850525</small><input data-k="prenotazioni.whatsapp" inputmode="numeric"></label>
+          <label class="campo">Minimo cornetti per ordine<input type="number" min="1" max="100" data-k="prenotazioni.minimoPezzi"></label>
+          <label class="campo">Ore di anticipo per il ritiro<input type="number" min="0" max="72" data-k="prenotazioni.anticipoOre"></label>
+          <label class="campo">Intervallo tra orari di ritiro (minuti)<select data-k="prenotazioni.intervalloMinuti"><option>15</option><option>30</option><option>60</option></select></label>
+        </div>
       </section>
+
+      <div class="a-salva" id="barraSalva" hidden>
+        <span id="statoSalva" role="status">Modifiche non salvate</span>
+        <button class="btn" type="button" id="btnSalva">Salva modifiche</button>
+      </div>
     </main>
-
-    <div class="a-salva">
-      <span id="statoSalva" aria-live="polite"></span>
-      <button class="btn btn--primario" id="btnSalva" type="button">Salva e pubblica</button>
-    </div>
   </div>
 
-  <script src="admin.js?v=2" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <script src="../assets/js/dati.js?v=3"></script>
+  <script src="admin.js?v=3"></script>
 </body>
 </html>

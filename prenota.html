@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prenota i cornetti · Glacé Pasticceria</title>
+  <meta name="description" content="Prenota i cornetti della Pasticceria Glacé di Torre de' Passeri in tre passi: scegli gusti, giorno e ora, e invia l'ordine su WhatsApp.">
+  <link rel="canonical" href="https://anddab.github.io/Glace/prenota.html">
+  <meta name="theme-color" content="#FFFCF7">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=3">
+  <link rel="stylesheet" href="assets/css/componenti.css?v=3">
+</head>
+<body>
+  <div class="wizard" id="wizard">
+    <header class="wizard__testa">
+      <div class="wizard__titolo">
+        <a class="tondo" id="chiudi" href="./" aria-label="Torna alla home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+        <button class="tondo" id="indietro" type="button" aria-label="Passo precedente" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div><small id="passoN">Passo 1 di 3</small><h1 id="titoloPasso" tabindex="-1">Cosa ti prepariamo?</h1></div>
+      </div>
+      <div class="barre" aria-hidden="true"><i class="fatto"></i><i></i><i></i></div>
+    </header>
+
+    <main class="wizard__corpo">
+      <section class="passo" id="passo1" aria-labelledby="titoloPasso">
+        <div class="segmenti" id="impasti" role="group" aria-label="Impasto"></div>
+        <ul class="gusti" id="gusti"><li class="avviso">Caricamento…</li></ul>
+        <p class="avviso">Puoi mischiare impasti: cambia impasto sopra e aggiungi altri cornetti. Un gusto che non vedi? Scrivilo nelle note all'ultimo passo.</p>
+      </section>
+
+      <section class="passo" id="passo2" hidden>
+        <div class="fascia">
+          <h2>Giorno di ritiro</h2>
+          <div class="giorni" id="giorni" role="group" aria-label="Giorno di ritiro"></div>
+          <p class="avviso" id="notaGiorni"></p>
+        </div>
+        <div id="fasce" class="passo"></div>
+      </section>
+
+      <section class="passo" id="passo3" hidden>
+        <div class="riepilogo" id="riepilogo"></div>
+        <label class="campo">Il tuo nome <small>Facoltativo: il numero lo vediamo da WhatsApp.</small>
+          <input id="nome" autocomplete="name" maxlength="80" placeholder="Es. Maria Rossi"></label>
+        <label class="campo">Note
+          <textarea id="note" rows="3" maxlength="500" placeholder="Altri gusti, allergie, richieste…"></textarea></label>
+        <p class="bolla" id="anteprima" aria-label="Anteprima del messaggio WhatsApp"></p>
+        <p class="avviso" style="align-self:flex-end">Anteprima del messaggio WhatsApp</p>
+        <p class="avviso">Toccando "Invia su WhatsApp" si apre la chat con il messaggio già scritto: lo invii tu. Una copia dell'ordine resta alla pasticceria per prepararlo. <a href="privacy.html">Privacy</a></p>
+      </section>
+    </main>
+
+    <footer class="wizard__piede">
+      <div class="conteggio"><strong id="totale" aria-live="polite">0 cornetti</strong><span id="soglia">minimo 5</span></div>
+      <button class="btn" id="avanti" type="button" disabled>Avanti</button>
+    </footer>
+  </div>
+  <script src="assets/js/dati.js?v=3"></script>
+  <script src="assets/js/prenota.js?v=3"></script>
+</body>
+</html>

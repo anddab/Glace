@@ -13,7 +13,7 @@ Ogni elemento del codice deve esistere nel design system: se manca, prima si agg
 | Font | Bricolage Grotesque (titoli) + DM Sans (testi), da Google Fonts |
 | Prenotazione | Procedura in 3 passi (Cosa → Quando → Conferma) che apre WhatsApp con il messaggio pronto |
 | Pagine | Home, Prenota, Chi siamo, Admin |
-| Immagini | Foto stock gratuite (Unsplash/Pexels) finché non arrivano quelle vere, con crediti in `assets/img/stock/CREDITI.md` |
+| Immagini | Foto stock gratuite con licenza libera (Wikimedia Commons) finché non arrivano quelle vere, con crediti in `assets/img/stock/CREDITI.md` |
 | Backend | Supabase, piano gratuito (senza carta) |
 | Repo | Cartella collegata a `anddab/Glace`; lavoro su branch `redesign` con pull request, il sito online cambia solo al merge |
 
@@ -87,10 +87,10 @@ Sostituisce il pannello attuale basato sul token GitHub.
 
 | Fase | Dipende da | Stato |
 |---|---|---|
-| 0 Preparazione | credenziali GitHub | da fare |
-| 1 Design system in codice | 0 | da fare |
-| 2 Immagini | — | da fare |
-| 3 Pagine pubbliche | 1, 2 | da fare |
-| 4 Backend | progetto Supabase | in attesa di te |
-| 5 Admin | 4 | da fare |
-| 6 Collaudo e rilascio | tutte | da fare |
+| 0 Preparazione | credenziali GitHub | fatto |
+| 1 Design system in codice | 0 | fatto: `assets/css/tokens.css`, `assets/css/componenti.css`, favicon |
+| 2 Immagini | — | fatto: 12 foto WebP in `assets/img/stock/` con crediti |
+| 3 Pagine pubbliche | 1, 2 | fatto: Home, Prenota, Chi siamo (bozza), Privacy (bozza) |
+| 4 Backend | progetto Supabase | fatto: migrazioni in `supabase/migrations/`, regole verificate |
+| 5 Admin | 4 | fatto: da provare con il tuo primo accesso |
+| 6 Collaudo e rilascio | tutte | pull request aperta, merge a cura tua |

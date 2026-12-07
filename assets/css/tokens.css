@@ -1,0 +1,48 @@
+/* Glacé · token del design system
+   Fonte di verità: canvas Claude Design "Design system" (vedi docs/piano-produzione.md).
+   Regola d'oro: ciò che si clicca ha fondo o bordo e diventa verde pieno quando è scelto;
+   ciò che informa non ha contorno (testo, pallino, etichetta squadrata). */
+:root {
+  /* Colori */
+  --verde-logo: #82BD41;     /* superfici e decori, mai testo su bianco */
+  --verde: #477319;          /* pulsanti e link (5,6:1 su bianco) */
+  --verde-scuro: #355612;    /* hover e testo su tinta */
+  --tinta: #EEF6E3;
+  --fondo: #FFFCF7;
+  --superficie: #FFFFFF;
+  --sabbia: #F5F0E8;
+  --sabbia-2: #EFEAE1;
+  --linea: #E8E1D6;
+  --linea-forte: #D8D0C3;
+  --inchiostro: #1E1C19;
+  --testo-2: #5F5A52;
+  --testo-3: #3B372F;
+  --spento: #8A847A;
+  --chiuso: #C2410C;
+  --aperto: #15803D;
+  --errore: #B42318;
+  --whatsapp: #1F7A45;
+  --bolla-wa: #DCF8C6;
+
+  /* Raggi */
+  --r-xs: 6px;
+  --r-s: 12px;
+  --r-m: 16px;
+  --r-l: 24px;
+  --r-pill: 999px;
+
+  /* Tipografia */
+  --font-titoli: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-testo: 'DM Sans', system-ui, sans-serif;
+  --t-pagina: clamp(44px, 7vw, 76px);
+  --t-sezione: clamp(32px, 4.4vw, 44px);
+  --t-card: 24px;
+  --t-testo: 17px;
+  --t-etichetta: 13px;
+
+  /* Layout */
+  --larghezza: 1240px;
+  --margine: clamp(16px, 4vw, 24px);
+  --tocco: 44px;
+  --ombra: 0 12px 32px rgba(30, 28, 25, 0.08);
+}
