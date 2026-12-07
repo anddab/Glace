@@ -261,6 +261,23 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 .ig--embed .instagram-media { min-width: 0 !important; width: 100% !important; }
 .ig:empty { display: none; }
 
+/* ============ Mappa ============ */
+.mappa { padding: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .mappa { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+.mappa__cornice { position: relative; min-height: 300px; aspect-ratio: 4 / 3; background: var(--superficie-2); }
+@media (min-width: 900px) { .mappa__cornice { aspect-ratio: auto; min-height: 380px; } }
+.mappa__cornice iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; transition: filter .3s; }
+[data-tema="scuro"] .mappa__cornice iframe { filter: invert(.9) hue-rotate(180deg) saturate(.8) brightness(.95); }
+.mappa__attesa { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--testo-tenue); }
+.mappa__info { padding: 22px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.mappa__indirizzo { font-family: var(--font-titoli); font-size: 1.25rem; margin: 0; }
+.mappa__oggi { color: var(--testo-tenue); margin: 0 0 10px; }
+.mappa__azioni { display: flex; flex-wrap: wrap; gap: 10px; }
+.mappa__azioni .btn { margin: 0; flex: 1 1 140px; white-space: nowrap; }
+.btn--primario { background: var(--accento); color: var(--accento-testo); }
+.btn--primario:hover { filter: brightness(1.06); }
+.btn--primario svg { width: 20px; height: 20px; fill: currentColor; }
+
 /* ============ Piede ============ */
 .piede { margin-top: 40px; background: var(--superficie); border-top: 1px solid var(--bordo); padding: 36px 16px calc(20px + env(safe-area-inset-bottom)); }
 .piede__griglia { max-width: 1180px; margin: 0 auto; display: grid; gap: 24px; }

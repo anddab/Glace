@@ -8,7 +8,7 @@
   var REPO_PREDEFINITO = { owner: 'anddab', repo: 'Glace', branch: 'main' };
   var PERCORSO_CONFIG = 'data/config.json';
   var GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
-  var NOMI_SEZIONI = { calendario: 'Calendario e prenotazione cornetti', galleria: 'Galleria (carosello)', instagram: 'Instagram' };
+  var NOMI_SEZIONI = { calendario: 'Calendario e prenotazione cornetti', galleria: 'Galleria (carosello)', instagram: 'Instagram', mappa: 'Mappa (dove siamo)' };
 
   var $ = function (id) { return document.getElementById(id); };
   var conn = null;          // {owner, repo, branch, token}

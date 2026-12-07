@@ -132,7 +132,7 @@
       if (!el) return;
       contenitore.appendChild(el); // riordina
       el.dataset.nascosta = s.visibile === false ? 'true' : 'false';
-      var ids = s.id === 'calendario' ? ['calendario', 'prenota'] : [s.id];
+      var ids = s.id === 'calendario' ? ['calendario', 'prenota'] : s.id === 'mappa' ? ['dove'] : [s.id];
       ids.forEach(function (id) {
         var a = document.querySelector('.menu a[href="#' + id + '"]');
         if (a) a.parentElement.dataset.nascosta = el.dataset.nascosta;
@@ -481,6 +481,30 @@
     }
   }
 
+  /* ---------- Mappa ---------- */
+  function initMappa() {
+    var s = cfg.sito || {}, indirizzo = s.indirizzo || '';
+    var cornice = $('mappaCornice');
+    if (!indirizzo) { $('dove').dataset.nascosta = 'true'; return; }
+    var q = encodeURIComponent(s.mappaRicerca || ((s.nome ? 'Pasticceria ' + s.nome + ', ' : '') + indirizzo));
+    var qInd = encodeURIComponent(indirizzo);
+    $('mappaIndirizzo').textContent = indirizzo;
+    $('mappaIndicazioni').href = 'https://www.google.com/maps/dir/?api=1&destination=' + qInd;
+    var tel = $('mappaChiama');
+    if (s.telefono) tel.href = 'tel:' + s.telefono.replace(/[^\d+]/g, ''); else tel.hidden = true;
+    var oggi = infoGiorno(new Date());
+    $('mappaOggi').textContent = 'Oggi: ' + (oggi.aperto ? fasce(oggi.orari) : 'chiuso');
+    // La mappa (pesante) si carica solo quando ci si avvicina scorrendo
+    var carica = function () {
+      cornice.innerHTML = '<iframe title="Mappa: ' + esc(indirizzo) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen ' +
+        'src="https://maps.google.com/maps?q=' + qInd + '&z=16&hl=it&output=embed"></iframe>';
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (v) { if (v[0].isIntersecting) { io.disconnect(); carica(); } }, { rootMargin: '400px 0px' });
+      io.observe(cornice);
+    } else carica();
+  }
+
   /* ---------- Avvio ---------- */
   initTema();
   initMenu();
@@ -495,6 +519,7 @@
       initPrenotazione();
       initGalleria();
       initInstagram();
+      initMappa();
     })
     .catch(function (e) {
       console.error(e);

@@ -21,6 +21,10 @@
     {
       "id": "instagram",
       "visibile": true
+    },
+    {
+      "id": "mappa",
+      "visibile": true
     }
   ],
   "orari": {
