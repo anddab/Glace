@@ -87,22 +87,11 @@
       .catch(function () { return []; });
   }
 
-  /* Registro della prenotazione: non deve mai bloccare l'invio su WhatsApp. */
-  function registraPrenotazione(p) {
-    try {
-      fetch(SUPABASE_URL + '/rest/v1/prenotazioni', {
-        method: 'POST', keepalive: true,
-        headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify(p)
-      }).catch(function () {});
-    } catch (e) { /* browser senza keepalive: pazienza, il messaggio parte comunque */ }
-  }
-
   window.Glace = {
     SUPABASE_URL: SUPABASE_URL, SUPABASE_KEY: SUPABASE_KEY,
     GIORNI: GIORNI, GIORNI_BREVI: GIORNI_BREVI, MESI: MESI,
     esc: esc, pad: pad, ymd: ymd, minuti: minuti, hhmm: hhmm, oggi0: oggi0, piuGiorni: piuGiorni, fasce: fasce,
     infoGiorno: infoGiorno, statoAdesso: statoAdesso,
-    caricaConfig: caricaConfig, caricaFoto: caricaFoto, registraPrenotazione: registraPrenotazione
+    caricaConfig: caricaConfig, caricaFoto: caricaFoto
   };
 })();

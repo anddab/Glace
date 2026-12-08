@@ -5,7 +5,7 @@
   var G = window.Glace, $ = function (id) { return document.getElementById(id); };
   var sb = window.supabase.createClient(G.SUPABASE_URL, G.SUPABASE_KEY);
   var GIORNI = G.GIORNI, ORDINE_GIORNI = [1, 2, 3, 4, 5, 6, 0];
-  var cfg = null, modificato = false, filtro = 'domani', avviato = false;
+  var cfg = null, modificato = false, avviato = false;
 
   function get(o, p) { return p.split('.').reduce(function (x, k) { return x == null ? undefined : x[k]; }, o); }
   function set(o, p, v) { var k = p.split('.'), x = o; for (var i = 0; i < k.length - 1; i++) { if (x[k[i]] == null) x[k[i]] = {}; x = x[k[i]]; } x[k[k.length - 1]] = v; }
@@ -69,53 +69,8 @@
       cfg.orari = cfg.orari || {}; cfg.giorniSpeciali = cfg.giorniSpeciali || []; cfg.prenotazioni = cfg.prenotazioni || {};
       disegnaCampi(); disegnaOrari(); disegnaSpeciali();
     });
-    caricaOrdini();
     caricaFoto();
   }
-
-  /* ---------- Prenotazioni ---------- */
-  $('filtro').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-f]'); if (!b) return;
-    filtro = b.dataset.f;
-    this.querySelectorAll('[data-f]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-    caricaOrdini();
-  });
-
-  function caricaOrdini() {
-    var oggi = G.oggi0(), da = filtro === 'domani' ? G.piuGiorni(oggi, 1) : oggi;
-    var q = sb.from('prenotazioni').select('*').gte('ritiro', da.toISOString()).order('ritiro');
-    if (filtro === 'domani') q = q.lt('ritiro', G.piuGiorni(oggi, 2).toISOString());
-    if (filtro === 'settimana') q = q.lt('ritiro', G.piuGiorni(oggi, 7).toISOString());
-    q.limit(500).then(function (r) {
-      if (r.error) { $('righeOrdini').innerHTML = '<tr><td colspan="5">Errore: ' + G.esc(r.error.message) + '</td></tr>'; return; }
-      var attive = r.data.filter(function (o) { return o.stato !== 'annullata'; });
-      var pezzi = 0, perGusto = {};
-      attive.forEach(function (o) {
-        pezzi += o.totale;
-        (o.righe || []).forEach(function (x) { perGusto[x.gusto] = (perGusto[x.gusto] || 0) + x.n; });
-      });
-      var top = Object.keys(perGusto).sort(function (a, b) { return perGusto[b] - perGusto[a]; })[0];
-      $('sPren').textContent = attive.length; $('sPezzi').textContent = pezzi; $('sGusto').textContent = top || '–';
-      $('nOrdini').textContent = filtro === 'domani' ? attive.length || '' : '';
-      $('righeOrdini').innerHTML = r.data.map(function (o) {
-        var d = new Date(o.ritiro), quando = (filtro === 'domani' ? '' : G.GIORNI_BREVI[d.getDay()] + ' ' + d.getDate() + ' · ') + G.pad(d.getHours()) + ':' + G.pad(d.getMinutes());
-        var det = (o.righe || []).map(function (x) { return x.n + ' ' + x.gusto.toLowerCase() + ' (' + String(x.impasto).toLowerCase() + ')'; }).join(' · ');
-        return '<tr data-id="' + o.id + '" data-stato="' + o.stato + '"><td class="forte">' + quando + '</td><td>' + G.esc(o.nome || '—') + '</td>' +
-          '<td>' + G.esc(det) + (o.note ? '<div class="testo-2">Note: ' + G.esc(o.note) + '</div>' : '') + '</td><td class="dx forte">' + o.totale + '</td>' +
-          '<td><select data-stato aria-label="Stato della prenotazione">' + ['nuova', 'pronta', 'ritirata', 'annullata'].map(function (s) {
-            return '<option' + (s === o.stato ? ' selected' : '') + '>' + s + '</option>';
-          }).join('') + '</select></td></tr>';
-      }).join('') || '<tr><td colspan="5" class="testo-2">Nessuna prenotazione in questo periodo.</td></tr>';
-    });
-  }
-  $('righeOrdini').addEventListener('change', function (e) {
-    if (!e.target.hasAttribute('data-stato')) return;
-    var tr = e.target.closest('tr'), sel = e.target;
-    sb.from('prenotazioni').update({ stato: sel.value }).eq('id', +tr.dataset.id).then(function (r) {
-      if (r.error) { alert('Stato non aggiornato: ' + r.error.message); sel.value = tr.dataset.stato; return; }
-      caricaOrdini();
-    });
-  });
 
   /* ---------- Campi semplici (Gusti e regole) ---------- */
   function disegnaCampi() {

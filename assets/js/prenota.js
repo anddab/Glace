@@ -135,14 +135,10 @@
   }
 
   function invia() {
-    var d = giornoScelto(), p = st.ora.split(':'), ritiro = new Date(d); ritiro.setHours(+p[0], +p[1], 0, 0);
+    var d = giornoScelto();
     if (!slotDisponibili(cfg, d, new Date()).some(function (f) { return f.ore.indexOf(st.ora) >= 0; })) {
       alert('Questo orario non è più prenotabile: scegline un altro.'); vai(2); return;
     }
-    G.registraPrenotazione({
-      ritiro: ritiro.toISOString(), nome: st.nome.trim().slice(0, 80), note: st.note.trim().slice(0, 500), totale: totale(),
-      righe: righe(st.qta).map(function (x) { return { impasto: x.impasto, gusto: x.gusto, n: x.n }; })
-    });
     window.location.href = 'https://wa.me/' + r.wa + '?text=' + encodeURIComponent(messaggio(st, d, piuImpasti()));
   }
 

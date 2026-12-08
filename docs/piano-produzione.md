@@ -11,7 +11,7 @@ Ogni elemento del codice deve esistere nel design system: se manca, prima si agg
 | Logo | Logo reale vettorializzato: `assets/img/logo-glace.svg` (cerchio) e `assets/img/logo-glace-scritta.svg` (solo scritta) |
 | Colore | Verde del logo `#82BD41` per superfici e decori; `#477319` per pulsanti e link (contrasto 5,6:1 su bianco) |
 | Font | Bricolage Grotesque (titoli) + DM Sans (testi), da Google Fonts |
-| Prenotazione | Procedura in 3 passi (Cosa → Quando → Conferma) che apre WhatsApp con il messaggio pronto |
+| Prenotazione | Procedura in 3 passi (Cosa → Quando → Conferma) che apre WhatsApp con il messaggio pronto; il sito non salva i dati |
 | Pagine | Home, Prenota, Chi siamo, Admin |
 | Immagini | Foto stock gratuite con licenza libera (Wikimedia Commons) finché non arrivano quelle vere, con crediti in `assets/img/stock/CREDITI.md` |
 | Backend | Supabase, piano gratuito (senza carta) |
@@ -50,9 +50,8 @@ Ogni elemento del codice deve esistere nel design system: se manca, prima si agg
 
 ### Fase 4 · Backend Supabase (tu + Claude)
 1. **Tu:** crei il progetto (regione UE) e mi passi URL e chiave pubblica.
-2. **Claude:** tabelle `configurazione` (orari, chiusure, gusti, servizi), `foto`, `prenotazioni`, con regole di accesso:
+2. **Claude:** tabelle `configurazione` (orari, chiusure, gusti, servizi), `foto`, con regole di accesso:
    - pubblico: legge configurazione e foto;
-   - pubblico: può solo **aggiungere** prenotazioni, mai leggerle;
    - admin (email autorizzate): legge e modifica tutto.
 3. Archivio foto `galleria` (lettura pubblica, scrittura solo admin), con ridimensionamento prima del caricamento.
 4. Il sito legge da Supabase e, se Supabase non risponde, usa `data/config.json`: il sito non resta mai vuoto.
@@ -60,7 +59,6 @@ Ogni elemento del codice deve esistere nel design system: se manca, prima si agg
 
 ### Fase 5 · Pannello admin (Claude)
 Login con link via email, poi:
-- **Prenotazioni:** domani, settimana, tutte;
 - **Orari e chiusure:** orari settimanali e giorni speciali;
 - **Foto:** caricamento, ordine, visibilità;
 - **Gusti e servizi.**
@@ -80,7 +78,7 @@ Sostituisce il pannello attuale basato sul token GitHub.
 - [ ] **Servizi reali** di Glacé: quali tra torte, pasticcini, buffet, dolci abruzzesi, lievitati delle feste, caffetteria.
 - [ ] **Testi Chi siamo** e nomi/ruoli delle persone (altrimenti restano segnaposto).
 - [ ] **Instagram:** feed automatico (serve un account Business collegato a Meta, più complesso) oppure post scelti a mano dall'admin.
-- [ ] **Dati legali per il footer e l'informativa privacy:** ragione sociale e P.IVA. Servono perché il registro prenotazioni salva nomi e ordini.
+- [ ] **Dati legali per il footer e l'informativa privacy:** ragione sociale e P.IVA. Servono per il footer e per il titolare nell'informativa privacy.
 - [ ] **Dominio:** `pasticceriaglace.it` è già registrato e puntato su GitHub Pages?
 
 ## Ordine e stato

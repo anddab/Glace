@@ -27,24 +27,7 @@ body.admin { background: var(--sabbia); }
 .a-testa h1 { font-size: 36px; }
 .a-testa h2 { font-size: 20px; }
 .a-testa p { margin: 6px 0 0; }
-.a-testa .segmenti { min-width: 300px; background: #fff; }
-.a-testa .segmenti button[aria-pressed="true"] { background: var(--verde); color: #fff; box-shadow: none; }
 
-.a-numeri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.a-numeri .card { border-radius: 22px; padding: 20px; }
-.a-numeri span { font-size: 13px; }
-.a-numeri strong { display: block; font-family: var(--font-titoli); font-size: 36px; overflow-wrap: anywhere; }
-.a-tinta { background: var(--tinta) !important; }
-.a-tabella { background: #fff; border-radius: 22px; overflow-x: auto; }
-.a-tabella table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 680px; }
-.a-tabella th { text-align: left; color: var(--testo-2); font-size: 13px; font-weight: 600; padding: 14px 12px; }
-.a-tabella td { border-top: 1px solid var(--sabbia-2); padding: 14px 12px; vertical-align: top; }
-.a-tabella th:first-child, .a-tabella td:first-child { padding-left: 20px; }
-.a-tabella .dx { text-align: right; }
-.a-tabella .forte { font-weight: 700; white-space: nowrap; }
-.a-tabella tr[data-stato="annullata"] td { color: var(--spento); text-decoration: line-through; }
-.a-tabella tr[data-stato="ritirata"] td { color: var(--testo-2); }
-.a-tabella select { min-height: 40px; border-radius: 10px; border: 1px solid var(--linea-forte); background: #fff; padding: 0 8px; }
 
 .a-blocco { background: #fff; border-radius: 22px; padding: 8px 20px; display: flex; flex-direction: column; }
 .a-blocco > .a-testa, .a-blocco > p { padding-top: 12px; margin: 0; }
@@ -78,7 +61,4 @@ body.admin { background: var(--sabbia); }
   .a-lato__fondo { margin: 0 0 0 auto; }
   .a-main { padding: 20px 16px 120px; }
   .a-testa h1 { font-size: 28px; }
-  .a-testa .segmenti { min-width: 0; width: 100%; }
-  .a-numeri { grid-template-columns: 1fr 1fr; }
-  .a-numeri .a-tinta { grid-column: span 2; }
 }

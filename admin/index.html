@@ -32,8 +32,7 @@
     <aside class="a-lato">
       <span class="a-marchio">glacé <span>admin</span></span>
       <nav class="a-schede" id="schede" aria-label="Sezioni del pannello">
-        <button type="button" data-scheda="ordini" aria-current="page"><span>Prenotazioni</span><span id="nOrdini"></span></button>
-        <button type="button" data-scheda="orari"><span>Orari e chiusure</span></button>
+        <button type="button" data-scheda="orari" aria-current="page"><span>Orari e chiusure</span></button>
         <button type="button" data-scheda="foto"><span>Foto</span><span id="nFoto"></span></button>
         <button type="button" data-scheda="gusti"><span>Gusti e regole</span></button>
       </nav>
@@ -44,29 +43,7 @@
     </aside>
 
     <main class="a-main">
-      <section data-pannello="ordini">
-        <div class="a-testa">
-          <div><h1>Registro prenotazioni</h1><p class="testo-2">Copia di ogni messaggio inviato dal sito. Il cliente conferma su WhatsApp: qui vedi cosa preparare.</p></div>
-          <div class="segmenti" id="filtro" role="group" aria-label="Periodo">
-            <button type="button" data-f="domani" aria-pressed="true">Domani</button>
-            <button type="button" data-f="settimana" aria-pressed="false">7 giorni</button>
-            <button type="button" data-f="tutte" aria-pressed="false">Tutte</button>
-          </div>
-        </div>
-        <div class="a-numeri">
-          <div class="card"><span class="testo-2">Prenotazioni</span><strong id="sPren">–</strong></div>
-          <div class="card"><span class="testo-2">Cornetti da preparare</span><strong id="sPezzi">–</strong></div>
-          <div class="card a-tinta"><span>Gusto più richiesto</span><strong id="sGusto">–</strong></div>
-        </div>
-        <div class="a-tabella">
-          <table>
-            <thead><tr><th>Ritiro</th><th>Nome</th><th>Ordine</th><th class="dx">Pezzi</th><th>Stato</th></tr></thead>
-            <tbody id="righeOrdini"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section data-pannello="orari" hidden>
+      <section data-pannello="orari">
         <div class="a-testa"><h1>Orari e chiusure</h1></div>
         <div class="a-blocco" id="orariSettimana"></div>
         <div class="a-blocco">

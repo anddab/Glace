@@ -3,9 +3,9 @@
 Sito statico pubblicato con GitHub Pages su https://anddab.github.io/Glace/. Dati e foto su Supabase (piano gratuito).
 
 - `index.html` — home: orari della settimana, cosa facciamo, Instagram, dove siamo
-- `prenota.html` — prenotazione cornetti in 3 passi, apre WhatsApp con il messaggio pronto e ne salva una copia
+- `prenota.html` — prenotazione cornetti in 3 passi, apre WhatsApp con il messaggio pronto (il sito non salva nulla)
 - `chi-siamo.html`, `privacy.html` — testi in bozza da rivedere
-- `admin/` — pannello: prenotazioni, orari e chiusure, foto, gusti e regole
+- `admin/` — pannello: orari e chiusure, foto, gusti e regole
 - `assets/css/tokens.css`, `assets/css/componenti.css` — design system (fonte: canvas Claude Design, vedi `docs/piano-produzione.md`)
 - `data/config.json` — copia di riserva della configurazione, usata solo se Supabase non risponde
 - `supabase/migrations/` — schema del database e regole di accesso
