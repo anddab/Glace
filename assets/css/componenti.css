@@ -203,3 +203,11 @@ h1, h2, h3 { font-family: var(--font-titoli); font-weight: 700; letter-spacing: 
 .mosaico figure { margin: 0; height: 100%; }
 .solo-mobile { display: none; }
 @media (max-width: 900px) { .mosaico .solo-mobile { display: block; } }
+
+/* Pagine di errore (404, 500) */
+.errore { padding-block: 56px 80px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; }
+.errore img { width: 100%; height: auto; }
+.errore > div { display: flex; flex-direction: column; gap: 20px; }
+.errore p { margin: 0; font-size: 20px; color: var(--testo-2); max-width: 520px; }
+.errore__azioni { display: flex; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 800px) { .errore { grid-template-columns: 1fr; gap: 24px; padding-block: 32px 56px; } .errore img { max-width: 360px; margin-inline: auto; } }
