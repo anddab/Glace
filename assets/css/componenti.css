@@ -155,11 +155,6 @@ h1, h2, h3 { font-family: var(--font-titoli); font-weight: 700; letter-spacing: 
 .due-colonne > :first-child { flex: 1 1 320px; }
 .due-colonne > :last-child { flex: 2 1 520px; display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.65; color: var(--testo-3); }
 .due-colonne p { margin: 0; }
-.numeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.numero { background: #fff; border: 1px solid var(--linea); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
-.numero strong { font-family: var(--font-titoli); font-size: 40px; color: var(--verde); line-height: 1; }
-.numero b { font-size: 20px; }
-.numero span { color: var(--testo-2); }
 .bozza { background: #FFF4D6; color: #6B4E00; border-radius: var(--r-s); padding: 12px 16px; font-size: 15px; }
 .testo-legale { max-width: 760px; padding-bottom: 80px; }
 .testo-legale h2 { font-size: 26px; margin: 32px 0 8px; }
