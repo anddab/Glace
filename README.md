@@ -6,7 +6,7 @@ Sito statico pubblicato con GitHub Pages su https://anddab.github.io/Glace/. Dat
 - `prodotti.html` — tutte le foto dei prodotti, caricate a blocchi mentre si scorre (stock + foto caricate dal pannello); la home ne mostra alcune che cambiano ogni 6 secondi
 - `404.html`, `500.html` — pagine di errore
 - `prenota.html` — prenotazione cornetti in 3 passi, apre WhatsApp con il messaggio pronto (il sito non salva nulla)
-- `chi-siamo.html`, `privacy.html` — testi in bozza da rivedere
+- `chi-siamo.html`, `privacy.html`, `termini.html` — testi in bozza da rivedere
 - `admin/` — pannello: orari e chiusure, foto, gusti e regole
 - `assets/css/tokens.css`, `assets/css/componenti.css` — design system (fonte: canvas Claude Design, vedi `docs/piano-produzione.md`)
 - `data/config.json` — copia di riserva della configurazione, usata solo se Supabase non risponde
