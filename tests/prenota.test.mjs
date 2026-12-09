@@ -58,3 +58,9 @@ test('messaggio WhatsApp con righe, totale, ritiro, nome e note', () => {
   const m = P.messaggio(st, giorno('2026-12-15'), true);
   assert.equal(m, 'Ciao Glacé! Vorrei prenotare:\n• 3 × Crema (classico)\n• 2 × Albicocca (vegano)\nTotale: 5 cornetti\nRitiro: martedì 15 dicembre alle 08:30\nNome: Maria');
 });
+
+test('pescaAltro sceglie solo prodotti non già in vista', () => {
+  const lista = [{ src: 'a' }, { src: 'b' }, { src: 'c' }];
+  for (const r of [0, 0.5, 0.99]) assert.equal(G.pescaAltro(lista, ['a', 'c'], () => r), 1);
+  assert.equal(G.pescaAltro(lista, ['a', 'b', 'c']), -1);
+});

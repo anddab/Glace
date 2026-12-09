@@ -87,11 +87,41 @@
       .catch(function () { return []; });
   }
 
+  /* Prodotti mostrati nel mosaico della home e nella pagina Prodotti: prima le foto stock, poi quelle caricate dal pannello. */
+  var STOCK = [
+    ['torta', 'Torte su ordinazione', 'Torta a strati decorata con rose di panna'],
+    ['cornetti', 'Cornetti', 'Cornetti appena sfornati spolverati di zucchero a velo'],
+    ['cappuccino', 'Caffetteria', 'Cappuccino con latte art'],
+    ['panettone', 'Lievitati delle feste', 'Panettone tagliato con uvetta e canditi'],
+    ['pasticcini', 'Pasticceria mignon', 'Vassoio di pasticcini mignon decorati'],
+    ['colomba', 'Colomba di Pasqua', 'Colomba pasquale con glassa e mandorle'],
+    ['torta-mousse', 'Monoporzioni', 'Pasticcino alla mousse di limone con mora'],
+    ['cornetto', 'Cornetti salati', 'Cornetto salato su un piattino'],
+    ['espresso', 'Espresso', 'Espresso che scende dalla macchina'],
+    ['vetrina', 'La vetrina', 'Vetrina con torte e pasticcini'],
+    ['panettone-fetta', 'Panettone artigianale', 'Panettone artigianale aperto']
+  ].map(function (x) {
+    var b = BASE + 'assets/img/stock/' + x[0];
+    return { src: b + '-800.webp', srcset: b + '-800.webp 800w, ' + b + '-1600.webp 1600w', nome: x[1], alt: x[2] };
+  });
+  function caricaProdotti() {
+    return caricaFoto(200).then(function (caricate) {
+      return STOCK.concat(caricate.map(function (f) { return { src: f.src, srcset: '', nome: '', alt: f.alt || 'Foto della pasticceria' }; }));
+    });
+  }
+
+  /* Indice di un prodotto non già in vista (confronto per src), -1 se non ce ne sono. */
+  function pescaAltro(lista, inVista, rnd) {
+    var liberi = [];
+    lista.forEach(function (p, i) { if (inVista.indexOf(p.src) < 0) liberi.push(i); });
+    return liberi.length ? liberi[Math.floor((rnd || Math.random)() * liberi.length)] : -1;
+  }
+
   window.Glace = {
     SUPABASE_URL: SUPABASE_URL, SUPABASE_KEY: SUPABASE_KEY,
     GIORNI: GIORNI, GIORNI_BREVI: GIORNI_BREVI, MESI: MESI,
     esc: esc, pad: pad, ymd: ymd, minuti: minuti, hhmm: hhmm, oggi0: oggi0, piuGiorni: piuGiorni, fasce: fasce,
     infoGiorno: infoGiorno, statoAdesso: statoAdesso,
-    caricaConfig: caricaConfig, caricaFoto: caricaFoto
+    caricaConfig: caricaConfig, caricaFoto: caricaFoto, caricaProdotti: caricaProdotti, pescaAltro: pescaAltro
   };
 })();

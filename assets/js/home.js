@@ -66,8 +66,33 @@
     });
   }
 
+  /* Mosaico "Cosa facciamo": ogni 6 secondi una foto a caso lascia il posto a un altro prodotto. */
+  function mosaico() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    G.caricaProdotti().then(function (lista) {
+      setInterval(function () {
+        if (document.hidden) return;
+        var celle = Array.prototype.filter.call(document.querySelectorAll('.mosaico li'), function (li) { return li.offsetParent; });
+        var inVista = celle.map(function (li) { return li.querySelector('img').getAttribute('src'); });
+        var i = G.pescaAltro(lista, inVista); if (i < 0 || !celle.length) return;
+        var p = lista[i], li = celle[Math.floor(Math.random() * celle.length)], img = li.querySelector('img'), cap = li.querySelector('figcaption');
+        var pronta = new Image(); pronta.src = p.src;
+        pronta.onload = function () {
+          li.classList.add('cambia');
+          setTimeout(function () {
+            if (p.srcset) img.srcset = p.srcset; else img.removeAttribute('srcset');
+            img.src = p.src; img.alt = p.alt;
+            cap.textContent = p.nome; cap.hidden = !p.nome;
+            li.classList.remove('cambia');
+          }, 400);
+        };
+      }, 6000);
+    });
+  }
+
   mappa();
   foto();
+  mosaico();
   G.caricaConfig().then(function (cfg) {
     stato(cfg); settimana(cfg); orariTesto(cfg);
     setInterval(function () { stato(cfg); }, 60000);

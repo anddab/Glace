@@ -204,3 +204,10 @@ h1, h2, h3 { font-family: var(--font-titoli); font-weight: 700; letter-spacing: 
 .errore p { margin: 0; font-size: 20px; color: var(--testo-2); max-width: 520px; }
 .errore__azioni { display: flex; gap: 12px; flex-wrap: wrap; }
 @media (max-width: 800px) { .errore { grid-template-columns: 1fr; gap: 24px; padding-block: 32px 56px; } .errore img { max-width: 360px; margin-inline: auto; } }
+
+/* Mosaico che cambia foto (home) e pagina Prodotti */
+.mosaico img, .mosaico figcaption { transition: opacity .4s ease; }
+.mosaico .cambia img, .mosaico .cambia figcaption { opacity: 0; }
+.sezione__piede { display: flex; justify-content: center; margin-top: 28px; }
+@media (min-width: 901px) { .mosaico--tutti { grid-auto-rows: 260px; } }
+.carica-altri { height: 1px; }

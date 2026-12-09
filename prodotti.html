@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prodotti · Glacé Pasticceria</title>
+  <meta name="description" content="Cornetti, torte su ordinazione, pasticceria mignon, lievitati delle feste e caffetteria della Pasticceria Glacé a Torre de' Passeri.">
+  <link rel="canonical" href="https://anddab.github.io/Glace/prodotti.html">
+  <meta name="theme-color" content="#FFFCF7">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Glacé · Pasticceria e caffetteria">
+  <meta property="og:description" content="Cornetti caldi ogni mattina, torte su ordinazione e lievitati delle feste a Torre de' Passeri.">
+  <meta property="og:image" content="https://anddab.github.io/Glace/assets/img/stock/cornetti-1600.webp">
+  <meta property="og:locale" content="it_IT">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=4">
+  <link rel="stylesheet" href="assets/css/componenti.css?v=4">
+  </head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <header class="testata testata--fissa">
+    <div class="contenitore testata__barra">
+      <a class="testata__logo" href="./" aria-label="Glacé, home"><img src="assets/img/logo-glace-scritta.svg" alt="Glacé" width="104" height="40"></a>
+      <nav class="nav" aria-label="Principale"><a href="./">Home</a><a href="prodotti.html" aria-current="page">Prodotti</a><a href="chi-siamo.html">Chi siamo</a><a href="./#dove">Dove siamo</a></nav>
+      <a class="btn" href="prenota.html">Prenota i cornetti</a>
+    </div>
+  </header>
+  <main id="contenuto">
+    <section class="contenitore apertura">
+      <span class="etichetta-sezione">Prodotti</span>
+      <h1 class="h-pagina">Cosa trovi al banco.</h1>
+      <p>Cornetti ogni mattina, torte su ordinazione, pasticceria mignon e i lievitati delle feste.</p>
+    </section>
+    <section class="contenitore" style="padding-bottom:80px" aria-label="Foto dei prodotti">
+      <ul class="mosaico mosaico--tutti" id="tutti"></ul>
+      <div class="carica-altri" id="altri" aria-hidden="true"></div>
+      <noscript><p>Per vedere le foto serve JavaScript.</p></noscript>
+    </section>
+  </main>
+  <footer class="piede">
+    <div class="contenitore">
+      <div class="piede__barra">
+        <span class="piede__marchio">glacé</span>
+        <div class="piede__link">
+          <a href="prenota.html">Prenota</a><a href="prodotti.html">Prodotti</a><a href="chi-siamo.html">Chi siamo</a><a href="https://www.instagram.com/pasticceriaglace/" target="_blank" rel="noopener">Instagram</a><a href="privacy.html">Privacy</a>
+        </div>
+      </div>
+      <p class="piede__legale">© <span data-anno>2026</span> Pasticceria Glacé · [RAGIONE SOCIALE] · P.IVA [P.IVA] · Via G. Garibaldi 105, 65029 Torre de' Passeri (PE) · <a href="https://github.com/anddab/Glace/blob/main/assets/img/stock/CREDITI.md">Crediti foto</a></p>
+    </div>
+  </footer>
+  <script>document.querySelectorAll('[data-anno]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+  <script src="assets/js/dati.js?v=5"></script>
+  <script src="assets/js/prodotti.js?v=5"></script>
+</body>
+</html>
