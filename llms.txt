@@ -1,0 +1,33 @@
+# Pasticceria Glacé
+
+> Pasticceria e caffetteria artigianale a Torre de' Passeri (PE), in Abruzzo. Cornetti sfornati ogni mattina dalle 6, dolci della tradizione, torte su ordinazione e lievitati delle feste. I cornetti si prenotano dal sito con un messaggio WhatsApp e si pagano al ritiro in negozio.
+
+## Informazioni pratiche
+
+- Indirizzo: Via G. Garibaldi 105, 65029 Torre de' Passeri (PE), Italia
+- Telefono e WhatsApp: +39 345 685 0525
+- Instagram: https://www.instagram.com/pasticceriaglace/
+- Orari abituali: da martedì a sabato 06:00–13:00 e 16:00–19:00; domenica 07:00–13:00; lunedì chiuso. Chiusure e orari speciali sono aggiornati nella home del sito, che fa fede.
+
+## Cosa facciamo
+
+- Cornetti ogni mattina, in tre impasti (classico, integrale, vegano) e otto ripieni, dal vuoto al pistacchio
+- Caffetteria: colazione al banco, espresso e cappuccino
+- Torte su ordinazione per compleanni, battesimi e feste
+- Pasticceria mignon
+- Lievitati delle feste: panettone e colomba
+
+## Prenotare i cornetti
+
+- La prenotazione si fa dal sito in tre passi (gusti, giorno e ora di ritiro, nome) e si invia come messaggio WhatsApp. È confermata quando la pasticceria risponde.
+- Minimo 5 cornetti, almeno 12 ore prima del ritiro. Pagamento in negozio al ritiro, niente consegne a domicilio.
+- Le torte su ordinazione si chiedono di persona o per telefono.
+
+## Pagine
+
+- [Home](https://anddab.github.io/Glace/): orari della settimana, prodotti, Instagram, mappa
+- [Prodotti](https://anddab.github.io/Glace/prodotti.html): foto di tutti i prodotti
+- [Prenota i cornetti](https://anddab.github.io/Glace/prenota.html): modulo di prenotazione via WhatsApp
+- [Chi siamo](https://anddab.github.io/Glace/chi-siamo.html): la storia della pasticceria
+- [Termini e condizioni](https://anddab.github.io/Glace/termini.html): regole di prenotazione, ritiro, annullamento e allergeni
+- [Privacy](https://anddab.github.io/Glace/privacy.html): informativa privacy

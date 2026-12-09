@@ -1,0 +1,9 @@
+# Glacé · istruzioni per i motori di ricerca e gli altri robot.
+# Funziona solo se il file sta alla radice del dominio (es. https://pasticceriaglace.it/robots.txt).
+
+# Tutti i robot, compresi quelli dei servizi di intelligenza artificiale, possono leggere il sito:
+# per una pasticceria essere trovati è un vantaggio.
+User-agent: *
+Disallow: /admin/
+
+Sitemap: https://anddab.github.io/Glace/sitemap.xml
