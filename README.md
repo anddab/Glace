@@ -1,15 +1,20 @@
-# Pasticceria Glace — sito web
+# Pasticceria Glacé — sito web
 
-Sito statico pubblicato con GitHub Pages su https://pasticceriaglace.it
+Sito statico pubblicato con GitHub Pages su https://anddab.github.io/Glace/. Dati e foto su Supabase (piano gratuito).
 
-- `index.html`, `assets/` — la home (calendario, prenotazione cornetti via WhatsApp, galleria, Instagram)
-- `data/config.json` — tutti i contenuti modificabili (orari, chiusure, gusti, foto…)
-- `admin/` — pannello di amministrazione: https://pasticceriaglace.it/admin/
+- `index.html` — home: orari della settimana, cosa facciamo, Instagram, dove siamo
+- `prodotti.html` — tutte le foto dei prodotti, caricate a blocchi mentre si scorre (stock + foto caricate dal pannello); la home ne mostra alcune che cambiano ogni 6 secondi
+- `404.html`, `500.html` — pagine di errore
+- `prenota.html` — prenotazione cornetti in 3 passi, apre WhatsApp con il messaggio pronto (il sito non salva nulla)
+- `chi-siamo.html`, `privacy.html`, `termini.html` — testi in bozza da rivedere
+- `admin/` — pannello: orari e chiusure, foto, gusti e regole
+- `assets/css/tokens.css`, `assets/css/componenti.css` — design system (fonte: canvas Claude Design, vedi `docs/piano-produzione.md`)
+- `data/config.json` — copia di riserva della configurazione, usata solo se Supabase non risponde
+- `supabase/migrations/` — schema del database e regole di accesso
+- `tests/` — test della logica di prenotazione: `node --test tests/`
 
 ## Accesso al pannello
-Il pannello salva le modifiche in questo repository usando un token GitHub personale:
+Apri `/admin/`, scrivi la tua email e tocca il link che ricevi. Entra solo chi è nella tabella `amministratori` del database: per aggiungere qualcuno serve una riga SQL dal pannello di Supabase.
 
-1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token
-2. Repository access: **Only select repositories** → `Glace`
-3. Permissions → Repository permissions → **Contents: Read and write**
-4. Copia il token e incollalo nel pannello (resta salvato solo su quel dispositivo).
+## Costi
+Nessuno: GitHub Pages, GitHub Actions e Supabase sono sul piano gratuito. Supabase mette in pausa i progetti fermi da 7 giorni; l'azione `Supabase sveglia` lo interroga due volte a settimana per evitarlo.

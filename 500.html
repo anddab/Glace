@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <script>document.write('<base href="' + (location.pathname.indexOf('/Glace/') === 0 ? '/Glace/' : '/') + '">');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Errore del sito · Glacé Pasticceria</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFFCF7">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Glacé · Pasticceria e caffetteria">
+  <meta property="og:description" content="Cornetti caldi ogni mattina, torte su ordinazione e lievitati delle feste a Torre de' Passeri.">
+  <meta property="og:image" content="https://anddab.github.io/Glace/assets/img/stock/cornetti-1600.webp">
+  <meta property="og:locale" content="it_IT">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=8">
+  <link rel="stylesheet" href="assets/css/componenti.css?v=8">
+  </head>
+<body>
+  <a class="salta" href="#contenuto" onclick="document.getElementById('contenuto').focus(); return false">Vai al contenuto</a>
+  <header class="testata testata--fissa">
+    <div class="contenitore testata__barra">
+      <a class="testata__logo" href="./" aria-label="Glacé, home"><img src="assets/img/logo-glace-scritta.svg" alt="Glacé" width="104" height="40"></a>
+      <nav class="nav" aria-label="Principale"><a href="./">Home</a><a href="prodotti.html">Prodotti</a><a href="chi-siamo.html">Chi siamo</a><a href="./#dove">Dove siamo</a></nav>
+      <a class="btn" href="prenota.html">Prenota i cornetti</a>
+    </div>
+  </header>
+  <main id="contenuto" tabindex="-1">
+    <section class="contenitore errore">
+      <img src="assets/img/errori/500.svg" alt="" width="480" height="340">
+      <div>
+        <span class="etichetta-sezione">Errore 500</span>
+        <h1 class="h-pagina">Il forno ha fatto le bizze.</h1>
+        <p>Qualcosa non ha funzionato dalla nostra parte. Riprova tra qualche minuto: nel frattempo stiamo rimettendo tutto in teglia.</p>
+        <div class="errore__azioni"><button class="btn" type="button" onclick="location.reload()">Riprova</button><a class="btn btn--secondario" href="./">Torna alla home</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="piede">
+    <div class="contenitore">
+      <div class="piede__barra">
+        <img class="piede__marchio" src="assets/img/logo-glace-scritta.svg" alt="Glacé pasticceria caffetteria" width="130" height="50" loading="lazy">
+        <div class="piede__link">
+          <a href="prenota.html">Prenota</a><a href="prodotti.html">Prodotti</a><a href="chi-siamo.html">Chi siamo</a><a href="https://www.instagram.com/pasticceriaglace/" target="_blank" rel="noopener">Instagram</a><a href="privacy.html">Privacy</a><a href="termini.html">Termini</a>
+        </div>
+      </div>
+      <p class="piede__legale">© <span data-anno>2026</span> Pasticceria Glacé · [RAGIONE SOCIALE] · P.IVA [P.IVA] · Via G. Garibaldi 105, 65029 Torre de' Passeri (PE) · <a href="https://github.com/anddab/Glace/blob/main/assets/img/stock/CREDITI.md">Crediti foto</a></p>
+    </div>
+  </footer>
+  <script>document.querySelectorAll('[data-anno]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+  <script src="assets/js/menu.js?v=8"></script>
+</body>
+</html>

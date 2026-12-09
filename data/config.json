@@ -3,7 +3,7 @@
     "nome": "Glace",
     "sottotitolo": "Pasticceria artigianale",
     "descrizione": "Cornetti sfornati ogni mattina, dolci della tradizione e torte su ordinazione.",
-    "logo": "assets/img/logo.svg",
+    "logo": "assets/img/logo-glace.svg",
     "indirizzo": "Via G. Garibaldi 105, 65029 Torre De' Passeri (PE), Italia",
     "telefono": "+39 345 685 0525",
     "email": "",
@@ -91,7 +91,7 @@
     "whatsapp": "393456850525",
     "minimoPezzi": 5,
     "anticipoOre": 12,
-    "intervalloMinuti": 15,
+    "intervalloMinuti": 30,
     "tipi": [
       "Classico",
       "Integrale",
