@@ -142,7 +142,7 @@ h1, h2, h3 { font-family: var(--font-titoli); font-weight: 700; letter-spacing: 
 .piede a { color: var(--fondo); }
 .piede a:hover { color: #CFC8BC; }
 .piede__barra { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-block: 40px; font-size: 14px; }
-.piede__marchio { font-family: var(--font-titoli); font-size: 28px; font-weight: 700; }
+.piede__marchio { height: 50px; width: auto; filter: brightness(0) invert(1); } /* logo scuro reso bianco sul fondo scuro */
 .piede__link { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
 .piede__legale { color: #CFC8BC; font-size: 13px; padding-bottom: 32px; margin: 0; }
 
