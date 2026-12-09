@@ -96,6 +96,14 @@ h1, h2, h3 { font-family: var(--font-titoli); font-weight: 700; letter-spacing: 
 .nav a { text-decoration: none; }
 .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
 @media (max-width: 860px) { .testata .nav { display: none; } .testata .btn { padding: 10px 18px; font-size: 15px; } }
+/* Pagine interne su mobile: il menu diventa una riga di pillole sotto logo e pulsante, scorrevole se serve */
+@media (max-width: 860px) {
+  .testata--fissa .testata__barra { flex-wrap: wrap; row-gap: 10px; padding-bottom: 10px; }
+  .testata--fissa .nav { display: flex; order: 3; flex: 1 0 100%; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--margine, 20px)); padding-inline: var(--margine, 20px); }
+  .testata--fissa .nav::-webkit-scrollbar { display: none; }
+  .testata--fissa .nav a { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); background: var(--sabbia); font-size: 14px; }
+  .testata--fissa .nav a[aria-current="page"] { background: var(--tinta); color: var(--verde-scuro); text-decoration: none; font-weight: 600; }
+}
 
 /* ---------- Home ---------- */
 .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px var(--margine) 96px; }
