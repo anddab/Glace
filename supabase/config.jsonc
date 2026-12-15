@@ -1,0 +1,9 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Solo le proprietà dichiarate qui vengono inviate al progetto con `supabase config push`.
+  "project_id": "Glace",
+  "auth": {
+    "site_url": "https://anddab.github.io/Glace/admin/",
+    "additional_redirect_urls": ["https://anddab.github.io/Glace/admin/", "http://localhost:8080/admin/"]
+  }
+}

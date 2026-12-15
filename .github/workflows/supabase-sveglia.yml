@@ -1,0 +1,17 @@
+# Il piano gratuito di Supabase mette in pausa il progetto dopo 7 giorni senza richieste.
+# Due letture a settimana bastano a tenerlo attivo. Gratis: usa i minuti inclusi di GitHub Actions.
+name: Supabase sveglia
+on:
+  schedule:
+    - cron: '17 6 * * 1,4'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Legge la configurazione pubblica
+        run: |
+          curl -fsS "https://pdtgxotnnbpzsfgimnem.supabase.co/rest/v1/configurazione?select=id" \
+            -H "apikey: sb_publishable_Aiiz-EA3xCiXPTsRXTSvGQ_rqKvDFXR"

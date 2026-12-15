@@ -3,201 +3,237 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Glace · Pasticceria</title>
-  <meta name="description" content="Pasticceria artigianale: orari, calendario delle aperture e prenotazione cornetti via WhatsApp.">
-  <meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16120f" media="(prefers-color-scheme: dark)">
+  <title>Glacé · Pasticceria e caffetteria a Torre de' Passeri</title>
+  <meta name="description" content="Cornetti caldi ogni mattina dalle 6, dolci della tradizione, torte su ordinazione e lievitati delle feste. Pasticceria Glacé, Via G. Garibaldi 105, Torre de' Passeri (PE).">
+  <link rel="canonical" href="https://anddab.github.io/Glace/">
+  <meta name="theme-color" content="#FFFCF7">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <script>
-    // Applica il tema prima del rendering per evitare il "lampo" di colore
-    (function () {
-      try {
-        var t = localStorage.getItem('tema');
-        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro';
-        document.documentElement.dataset.tema = t;
-      } catch (e) { document.documentElement.dataset.tema = 'chiaro'; }
-    })();
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Glacé · Pasticceria e caffetteria">
+  <meta property="og:description" content="Cornetti caldi ogni mattina, torte su ordinazione e lievitati delle feste a Torre de' Passeri.">
+  <meta property="og:image" content="https://anddab.github.io/Glace/assets/img/prodotti/CDVTY3AAXXQ-1080.jpg">
+  <meta property="og:locale" content="it_IT">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=14">
+  <link rel="stylesheet" href="assets/css/componenti.css?v=14">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Bakery",
+      "CafeOrCoffeeShop"
+    ],
+    "name": "Pasticceria Glacé",
+    "legalName": "Dabas Diego Alejandro",
+    "vatID": "IT02230390680",
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "REA",
+      "value": "PE-403390"
+    },
+    "url": "https://anddab.github.io/Glace/",
+    "logo": "https://anddab.github.io/Glace/assets/img/logo-glace.svg",
+    "image": [
+      "https://anddab.github.io/Glace/assets/img/prodotti/CDVTY3AAXXQ-1080.jpg",
+      "https://anddab.github.io/Glace/assets/img/prodotti/C8gmRu7oe4r-1080.jpg",
+      "https://anddab.github.io/Glace/assets/img/prodotti/CAhf8sggOso-1080.jpg",
+      "https://anddab.github.io/Glace/assets/img/prodotti/CQyt9QStvfR-1080.jpg"
+    ],
+    "telephone": "+393456850525",
+    "servesCuisine": "Pasticceria italiana",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Via G. Garibaldi 105",
+      "postalCode": "65029",
+      "addressLocality": "Torre de' Passeri",
+      "addressRegion": "PE",
+      "addressCountry": "IT"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "06:00",
+        "closes": "13:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "16:00",
+        "closes": "19:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "07:00",
+        "closes": "13:00"
+      }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/pasticceriaglace/"
+    ],
+    "description": "Pasticceria e caffetteria artigianale a Torre de' Passeri: cornetti sfornati ogni mattina, colazione al banco, torte su ordinazione, pasticceria mignon, panettoni e colombe.",
+    "priceRange": "€€-€€€",
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Pasticceria+Glac%C3%A9+Via+G.+Garibaldi+105+Torre+de'+Passeri",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Prodotti",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Cornetti (classico, integrale, vegano)"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Torte su ordinazione"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Pasticceria mignon"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Panettone e colomba artigianali"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Caffetteria e colazione"
+          }
+        }
+      ]
+    },
+    "potentialAction": {
+      "@type": "OrderAction",
+      "name": "Prenota i cornetti su WhatsApp",
+      "target": "https://anddab.github.io/Glace/prenota.html"
+    }
+  }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
   <a class="salta" href="#contenuto">Vai al contenuto</a>
-
   <header class="testata" id="testata">
-    <div class="testata__barra">
-      <a class="logo" href="./" aria-label="Home">
-        <img id="logo" src="assets/img/logo.svg" alt="Glace Pasticceria" width="320" height="120">
-      </a>
-      <div class="testata__azioni">
-        <button class="icona-btn" id="btnTema" type="button" aria-label="Cambia tema chiaro/scuro">
-          <svg class="ico-sole" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
-          <svg class="ico-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
-        </button>
-        <button class="icona-btn menu-btn" id="btnMenu" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+    <div class="contenitore testata__barra">
+      <a class="testata__logo" href="./" aria-label="Glacé, torna in cima"><img src="assets/img/logo-glace-scritta.svg" alt="Glacé" width="104" height="40"></a>
+      <nav class="nav" aria-label="Principale">
+        <a href="#orari">Orari</a><a href="#servizi">Cosa facciamo</a><a href="prodotti.html">Prodotti</a><a href="chi-siamo.html">Chi siamo</a><a href="#instagram">Instagram</a><a href="#dove">Dove siamo</a>
+      </nav>
+      <a class="btn" href="prenota.html">Prenota i cornetti</a>
     </div>
-    <nav class="menu" id="menu" aria-label="Menu principale">
-      <ul>
-        <li><a href="#calendario">Calendario</a></li>
-        <li><a href="#prenota">Prenota cornetti</a></li>
-        <li><a href="#galleria">Galleria</a></li>
-        <li><a href="#instagram">Instagram</a></li>
-        <li><a href="#dove">Dove siamo</a></li>
-        <li><a href="#contatti">Contatti</a></li>
-      </ul>
-    </nav>
   </header>
 
   <main id="contenuto">
-    <section class="intro">
-      <p class="intro__sotto" id="introSotto">Pasticceria artigianale</p>
-      <h1 class="intro__titolo" id="introTitolo">Buongiorno, dolcemente.</h1>
-      <p class="intro__testo" id="introTesto"></p>
-      <p class="stato-oggi" id="statoOggi" aria-live="polite"></p>
+    <div class="avviso-stagione" id="avviso" role="status" hidden>
+      <p id="avvisoTesto"></p>
+      <button class="avviso-stagione__chiudi" type="button" id="chiudiAvviso" aria-label="Chiudi l'avviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <section class="hero" id="hero">
+      <nav class="nav" aria-label="Sezioni">
+        <a href="#orari">Orari</a><a href="#servizi">Cosa facciamo</a><a href="prodotti.html">Prodotti</a><a href="chi-siamo.html">Chi siamo</a><a href="#instagram">Instagram</a><a href="#dove">Dove siamo</a>
+      </nav>
+      <h1><img src="assets/img/logo-glace.svg" alt="Glacé pasticceria caffetteria" width="280" height="280" fetchpriority="high"></h1>
+      <span class="hero__luogo">Torre de' Passeri · dal mattino presto</span>
+      <p class="hero__testo">Cornetti caldi ogni mattina dalle 6, dolci della tradizione e torte su ordinazione.</p>
+      <span class="stato" id="stato" aria-live="polite"></span>
+      <div class="hero__azioni">
+        <a class="btn btn--grande" href="prenota.html">Prenota i cornetti</a>
+        <a class="btn btn--grande btn--secondario" href="#orari">Vedi gli orari</a>
+      </div>
     </section>
 
-    <div id="sezioni">
-      <!-- Calendario + prenotazione -->
-      <section class="blocco" id="calendario" data-sezione="calendario">
-        <div class="due-colonne">
-          <div class="scheda">
-            <h2 class="scheda__titolo">Aperture</h2>
-            <div class="cal" id="cal">
-              <div class="cal__testa">
-                <button class="icona-btn" id="calPrec" type="button" aria-label="Mese precedente">‹</button>
-                <h3 class="cal__mese" id="calMese" aria-live="polite"></h3>
-                <button class="icona-btn" id="calSucc" type="button" aria-label="Mese successivo">›</button>
-              </div>
-              <div class="cal__settimana" aria-hidden="true">
-                <span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span>
-              </div>
-              <div class="cal__griglia" id="calGriglia" role="grid"></div>
-              <ul class="cal__legenda">
-                <li><i class="pallino aperto"></i>Aperto</li>
-                <li><i class="pallino chiuso"></i>Chiuso</li>
-                <li><i class="pallino evento"></i>Evento / orario speciale</li>
-              </ul>
-            </div>
-            <div class="giorno" id="giornoDettaglio" aria-live="polite"></div>
-          </div>
+    <section class="contenitore sezione" id="orari" aria-labelledby="tOrari">
+      <div class="sezione__testa"><h2 class="h-sezione" id="tOrari">Questa settimana</h2></div>
+      <div class="settimana" id="settimana" role="list"></div>
+    </section>
 
-          <div class="scheda" id="prenota">
-            <h2 class="scheda__titolo">Prenota i cornetti</h2>
-            <p class="nota" id="regolaPrenotazione"></p>
-            <form id="formPrenota" novalidate>
-              <div class="campo">
-                <label for="pNome">Nome e cognome</label>
-                <input id="pNome" name="nome" autocomplete="name" required>
-              </div>
-              <div class="campo">
-                <label for="pTel">Il tuo numero di telefono</label>
-                <input id="pTel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="es. 333 123 4567">
-              </div>
+    <section class="contenitore sezione" id="servizi" aria-labelledby="tServizi">
+      <div class="sezione__testa"><h2 class="h-sezione" id="tServizi">Cosa facciamo</h2></div>
+      <ul class="mosaico">
+          <li class="l2 a2"><figure><img src="assets/img/prodotti/CDVTY3AAXXQ-600.jpg" srcset="assets/img/prodotti/CDVTY3AAXXQ-600.jpg 600w, assets/img/prodotti/CDVTY3AAXXQ-1080.jpg 1080w" sizes="(max-width: 900px) 100vw, 40vw" width="600" height="600" alt="Cornetto all'italiana aperto a metà per mostrare la sfogliatura" loading="lazy" decoding="async"><figcaption>Cornetto all'italiana</figcaption></figure></li>
+          <li><figure><img src="assets/img/prodotti/CAhf8sggOso-600.jpg" srcset="assets/img/prodotti/CAhf8sggOso-600.jpg 600w, assets/img/prodotti/CAhf8sggOso-1080.jpg 1080w" sizes="(max-width: 900px) 50vw, 20vw" width="600" height="600" alt="Vetrina di pasticcini mignon e monoporzioni" loading="lazy" decoding="async"><figcaption>Pasticceria mignon</figcaption></figure></li>
+          <li><figure><img src="assets/img/prodotti/CQyt9QStvfR-600.jpg" srcset="assets/img/prodotti/CQyt9QStvfR-600.jpg 600w, assets/img/prodotti/CQyt9QStvfR-1080.jpg 1080w" sizes="(max-width: 900px) 50vw, 20vw" width="600" height="600" alt="Semifreddo glassato al cioccolato con ciliegie" loading="lazy" decoding="async"><figcaption>Semifreddo ciliegia e cioccolato</figcaption></figure></li>
+          <li class="a2"><figure><img src="assets/img/prodotti/CXTEazToPZM-600.jpg" srcset="assets/img/prodotti/CXTEazToPZM-600.jpg 600w, assets/img/prodotti/CXTEazToPZM-1080.jpg 1080w" sizes="(max-width: 900px) 50vw, 20vw" width="600" height="600" alt="Fetta di panettone con uvetta e arancia semicandita" loading="lazy" decoding="async"><figcaption>Panettone classico</figcaption></figure></li>
+          <li class="l2"><figure><img src="assets/img/prodotti/C8gmRu7oe4r-600.jpg" srcset="assets/img/prodotti/C8gmRu7oe4r-600.jpg 600w, assets/img/prodotti/C8gmRu7oe4r-1080.jpg 1080w" sizes="(max-width: 900px) 100vw, 40vw" width="600" height="600" alt="Torta rosa con colatura, macaron e meringhe" loading="lazy" decoding="async"><figcaption>Torte su ordinazione</figcaption></figure></li>
+          <li class="a2 solo-mobile"><figure><img src="assets/img/prodotti/DVDZa37CMdk-600.jpg" srcset="assets/img/prodotti/DVDZa37CMdk-600.jpg 600w, assets/img/prodotti/DVDZa37CMdk-1080.jpg 1080w" sizes="(max-width: 900px) 50vw, 20vw" width="600" height="600" alt="Saccottino con gocce di cioccolato tra cornetti appena sfornati" loading="lazy" decoding="async"><figcaption>Saccottino al cioccolato</figcaption></figure></li>
+      </ul>
+      <div class="sezione__piede"><a class="btn btn--secondario" href="prodotti.html">Scopri altri prodotti</a></div>
+    </section>
 
-              <fieldset class="campo">
-                <legend>Gusti <small>(puoi sceglierne più di uno)</small></legend>
-                <div class="chip-lista" id="gustiLista"></div>
-                <div class="campo campo--altro" id="altroBox" hidden>
-                  <label for="pAltro">Quale gusto?</label>
-                  <input id="pAltro" placeholder="Scrivi il gusto che desideri">
-                </div>
-              </fieldset>
+    <section class="contenitore sezione" id="instagram" aria-labelledby="tIg">
+      <div class="sezione__testa">
+        <div><span class="etichetta-sezione">Su Instagram</span><h2 class="h-sezione" id="tIg">@pasticceriaglace</h2></div>
+        <a class="btn btn--secondario" href="https://www.instagram.com/pasticceriaglace/" target="_blank" rel="noopener">Seguici su Instagram</a>
+      </div>
+      <div class="ig" id="ig">
+          <a href="https://www.instagram.com/pasticceriaglace/" target="_blank" rel="noopener"><img src="assets/img/prodotti/CySY4S6IVc_-600.jpg" srcset="assets/img/prodotti/CySY4S6IVc_-600.jpg 600w, assets/img/prodotti/CySY4S6IVc_-1080.jpg 1080w" sizes="(max-width: 900px) 33vw, 16vw" width="600" height="600" alt="Cornetti e panini salati farciti" loading="lazy" decoding="async"></a>
+          <a href="https://www.instagram.com/pasticceriaglace/" target="_blank" rel="noopener"><img src="assets/img/prodotti/CIdHlWZAJeH-600.jpg" srcset="assets/img/prodotti/CIdHlWZAJeH-600.jpg 600w, assets/img/prodotti/CIdHlWZAJeH-1080.jpg 1080w" sizes="(max-width: 900px) 33vw, 16vw" width="600" height="600" alt="Tronchetto natalizio al cioccolato decorato con mirtilli e foglie" loading="lazy" decoding="async"></a>
+          <a href="https://www.instagram.com/pasticceriaglace/" target="_blank" rel="noopener"><img src="assets/img/prodotti/CtV-PjQIGoU-600.jpg" srcset="assets/img/prodotti/CtV-PjQIGoU-600.jpg 600w, assets/img/prodotti/CtV-PjQIGoU-1080.jpg 1080w" sizes="(max-width: 900px) 33vw, 16vw" width="600" height="600" alt="Gelati su stecco ricoperti di cioccolato e granella" loading="lazy" decoding="async"></a>
+          <a href="https://www.instagram.com/pasticceriaglace/" target="_blank" rel="noopener"><img src="assets/img/prodotti/CztrdEZofEB-600.jpg" srcset="assets/img/prodotti/CztrdEZofEB-600.jpg 600w, assets/img/prodotti/CztrdEZofEB-1080.jpg 1080w" sizes="(max-width: 900px) 33vw, 16vw" width="600" height="600" alt="Panettoni appesi a testa in giù a raffreddare" loading="lazy" decoding="async"></a>
+          <a href="https://www.instagram.com/pasticceriaglace/" target="_blank" rel="noopener"><img src="assets/img/prodotti/C7CLxWOIInr-600.jpg" srcset="assets/img/prodotti/C7CLxWOIInr-600.jpg 600w, assets/img/prodotti/C7CLxWOIInr-1080.jpg 1080w" sizes="(max-width: 900px) 33vw, 16vw" width="600" height="600" alt="Torta decorata con un unicorno dalla criniera arcobaleno" loading="lazy" decoding="async"></a>
+          <a href="https://www.instagram.com/pasticceriaglace/" target="_blank" rel="noopener"><img src="assets/img/prodotti/CHuf4e5AlCD-600.jpg" srcset="assets/img/prodotti/CHuf4e5AlCD-600.jpg 600w, assets/img/prodotti/CHuf4e5AlCD-1080.jpg 1080w" sizes="(max-width: 900px) 33vw, 16vw" width="600" height="600" alt="Mani che lavorano l'impasto del panettone in laboratorio" loading="lazy" decoding="async"></a>
+      </div>
+    </section>
 
-              <div class="ordine" id="ordineRighe" aria-live="polite"></div>
-              <p class="totale" id="totalePezzi"></p>
-
-              <div class="campo-riga">
-                <div class="campo">
-                  <label for="pData">Giorno di ritiro</label>
-                  <input id="pData" type="date" required>
-                </div>
-                <div class="campo">
-                  <label for="pOra">Orario di ritiro</label>
-                  <select id="pOra" required></select>
-                </div>
-              </div>
-              <div class="campo">
-                <label for="pNote">Note <small>(facoltative)</small></label>
-                <textarea id="pNote" rows="2"></textarea>
-              </div>
-
-              <p class="errore" id="erroreForm" role="alert"></p>
-              <button class="btn btn--wa" type="submit">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
-                Invia la prenotazione su WhatsApp
-              </button>
-              <p class="nota nota--piccola">Si aprirà WhatsApp con il messaggio già pronto: ti basterà premere invia.</p>
-            </form>
-          </div>
+    <section class="contenitore dove" id="dove" aria-labelledby="tDove">
+      <div class="dove__mappa" id="mappa">
+        <div class="dove__consenso">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <strong>Via G. Garibaldi 105, Torre de' Passeri</strong>
+          <button class="btn btn--bianco" type="button" id="mostraMappa">Mostra la mappa</button>
+          <small>La mappa è di Google: aprendola, Google riceve il tuo indirizzo IP e può usare cookie.</small>
         </div>
-      </section>
-
-      <!-- Galleria -->
-      <section class="blocco" id="galleria" data-sezione="galleria">
-        <h2 class="blocco__titolo">Dal nostro laboratorio</h2>
-        <div class="carosello" id="carosello">
-          <div class="carosello__binario" id="caroselloBinario" tabindex="0" aria-label="Galleria immagini"></div>
-          <button class="carosello__freccia carosello__freccia--sx icona-btn" id="carPrec" type="button" aria-label="Immagine precedente">‹</button>
-          <button class="carosello__freccia carosello__freccia--dx icona-btn" id="carSucc" type="button" aria-label="Immagine successiva">›</button>
-          <div class="carosello__punti" id="caroselloPunti"></div>
+      </div>
+      <div class="dove__info">
+        <h2 class="h-sezione" id="tDove">Dove siamo</h2>
+        <p style="font-size:18px">Via G. Garibaldi 105<br>65029 Torre de' Passeri (PE)</p>
+        <p class="testo-2" id="orariTesto">Mar–Sab 06:00–13:00 · 16:00–19:00<br>Dom 07:00–13:00 · Lun chiuso</p>
+        <div class="dove__azioni">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+G.+Garibaldi+105+65029+Torre+De'+Passeri+PE" target="_blank" rel="noopener">Indicazioni</a>
+          <a class="btn btn--sabbia" href="tel:+393456850525">Chiama</a>
         </div>
-        <p class="vuoto" id="galleriaVuota" hidden>Presto nuove foto dal laboratorio.</p>
-      </section>
-
-      <!-- Instagram -->
-      <section class="blocco" id="instagram" data-sezione="instagram">
-        <h2 class="blocco__titolo">Su Instagram</h2>
-        <div class="ig" id="igContenuto"></div>
-        <p class="centro"><a class="btn btn--contorno" id="igLink" href="https://instagram.com" target="_blank" rel="noopener">Seguici su Instagram</a></p>
-      </section>
-
-      <!-- Mappa -->
-      <section class="blocco" id="dove" data-sezione="mappa">
-        <h2 class="blocco__titolo">Dove siamo</h2>
-        <div class="mappa scheda">
-          <div class="mappa__cornice" id="mappaCornice">
-            <p class="mappa__attesa">Caricamento mappa…</p>
-          </div>
-          <div class="mappa__info">
-            <p class="mappa__indirizzo" id="mappaIndirizzo"></p>
-            <p class="mappa__oggi" id="mappaOggi"></p>
-            <div class="mappa__azioni">
-              <a class="btn btn--primario" id="mappaIndicazioni" href="#" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-                Indicazioni stradali
-              </a>
-              <a class="btn btn--contorno" id="mappaChiama" href="#">Chiama</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="piede" id="contatti">
-    <div class="piede__griglia">
-      <div>
-        <img class="piede__logo logo-img" src="assets/img/logo.svg" alt="" width="160" height="60" id="logoPiede">
+  <footer class="piede">
+    <div class="contenitore">
+      <div class="piede__barra">
+        <img class="piede__marchio" src="assets/img/logo-glace-scritta.svg" alt="Glacé pasticceria caffetteria" width="130" height="50" loading="lazy">
+        <div class="piede__link">
+          <a href="prenota.html">Prenota</a><a href="prodotti.html">Prodotti</a><a href="chi-siamo.html">Chi siamo</a><a href="https://www.instagram.com/pasticceriaglace/" target="_blank" rel="noopener">Instagram</a><a href="privacy.html">Privacy</a><a href="termini.html">Termini</a>
+        </div>
       </div>
-      <div>
-        <h2>Dove siamo</h2>
-        <p id="fIndirizzo"></p>
-        <p><a id="fTelefono" href="#"></a></p>
-        <p><a id="fEmail" href="#"></a></p>
-      </div>
-      <div>
-        <h2>Orari</h2>
-        <dl class="orari-tab" id="fOrari"></dl>
-      </div>
+      <p class="piede__legale">© <span data-anno>2026</span> Pasticceria Glacé · Dabas Diego Alejandro · P.IVA 02230390680 · Via G. Garibaldi 105, 65029 Torre de' Passeri (PE)</p>
     </div>
-    <p class="piede__fondo">© <span id="anno"></span> <span id="fNome">Glace</span></p>
   </footer>
-
-  <script src="assets/js/app.js?v=2" defer></script>
+  <script src="assets/js/dati.js?v=14"></script>
+  <script src="assets/js/home.js?v=14"></script>
+  <script src="assets/js/menu.js?v=14"></script>
 </body>
 </html>
