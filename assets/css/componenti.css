@@ -237,4 +237,8 @@ h1, h2, h3 { font-family: var(--font-titoli); font-weight: 700; letter-spacing: 
 }
 
 /* Avviso stagionale in cima alla home */
-.avviso-stagione { margin: 0; background: var(--tinta); color: var(--verde-scuro); text-align: center; font-weight: 600; font-size: 15px; line-height: 1.45; padding: 12px var(--margine); }
+.avviso-stagione { background: var(--tinta); color: var(--verde-scuro); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 4px 4px 4px var(--margine); }
+.avviso-stagione p { margin: 0 auto; padding: 8px 0; text-align: center; font-weight: 600; font-size: 15px; line-height: 1.45; }
+.avviso-stagione__chiudi { flex: none; width: var(--tocco); height: var(--tocco); border: 0; border-radius: var(--r-pill); background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.avviso-stagione__chiudi:hover { background: rgba(53, 86, 18, .08); }
+.avviso-stagione__chiudi svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }

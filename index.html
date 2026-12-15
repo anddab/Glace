@@ -14,8 +14,8 @@
   <meta property="og:description" content="Cornetti caldi ogni mattina, torte su ordinazione e lievitati delle feste a Torre de' Passeri.">
   <meta property="og:image" content="https://anddab.github.io/Glace/assets/img/stock/cornetti-1600.webp">
   <meta property="og:locale" content="it_IT">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=9">
-  <link rel="stylesheet" href="assets/css/componenti.css?v=9">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=10">
+  <link rel="stylesheet" href="assets/css/componenti.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -142,7 +142,10 @@
   </header>
 
   <main id="contenuto">
-    <p class="avviso-stagione" id="avviso" role="status" hidden></p>
+    <div class="avviso-stagione" id="avviso" role="status" hidden>
+      <p id="avvisoTesto"></p>
+      <button class="avviso-stagione__chiudi" type="button" id="chiudiAvviso" aria-label="Chiudi l'avviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
     <section class="hero" id="hero">
       <nav class="nav" aria-label="Sezioni">
         <a href="#orari">Orari</a><a href="#servizi">Cosa facciamo</a><a href="prodotti.html">Prodotti</a><a href="chi-siamo.html">Chi siamo</a><a href="#instagram">Instagram</a><a href="#dove">Dove siamo</a>
@@ -222,8 +225,8 @@
       <p class="piede__legale">© <span data-anno>2026</span> Pasticceria Glacé · [RAGIONE SOCIALE] · P.IVA [P.IVA] · Via G. Garibaldi 105, 65029 Torre de' Passeri (PE) · <a href="https://github.com/anddab/Glace/blob/main/assets/img/stock/CREDITI.md">Crediti foto</a></p>
     </div>
   </footer>
-  <script src="assets/js/dati.js?v=9"></script>
-  <script src="assets/js/home.js?v=9"></script>
-  <script src="assets/js/menu.js?v=9"></script>
+  <script src="assets/js/dati.js?v=10"></script>
+  <script src="assets/js/home.js?v=10"></script>
+  <script src="assets/js/menu.js?v=10"></script>
 </body>
 </html>

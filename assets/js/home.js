@@ -30,10 +30,16 @@
   }
 
   /* Fascia in cima alla home, accesa e spenta dal pannello (es. "Panettoni disponibili") */
+  // Chiusa con la X resta nascosta solo in questa scheda (sessionStorage); un testo nuovo ricompare comunque.
   function avviso(cfg) {
-    var a = cfg.avviso || {}, testo = String(a.testo || '').trim();
+    var a = cfg.avviso || {}, testo = String(a.testo || '').trim(), CHIAVE = 'glace-avviso-chiuso';
     if (!a.attivo || !testo) return;
-    $('avviso').textContent = testo; $('avviso').hidden = false;
+    try { if (sessionStorage.getItem(CHIAVE) === testo) return; } catch (e) { /* storage bloccato: l'avviso si mostra */ }
+    $('avvisoTesto').textContent = testo; $('avviso').hidden = false;
+    $('chiudiAvviso').addEventListener('click', function () {
+      $('avviso').hidden = true;
+      try { sessionStorage.setItem(CHIAVE, testo); } catch (e) {}
+    });
   }
 
   /* "Mar–Sab 06:00–13:00 · 16:00–19:00" raggruppando i giorni con gli stessi orari */
