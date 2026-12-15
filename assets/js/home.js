@@ -67,7 +67,7 @@
   }
 
 
-  /* Le foto caricate dal pannello prendono il posto di quelle stock nella griglia Instagram */
+  /* Le foto caricate dal pannello prendono il posto di quelle predefinite nella griglia Instagram */
   function foto() {
     G.caricaFoto(6).then(function (lista) {
       if (!lista.length) return;

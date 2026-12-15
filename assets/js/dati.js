@@ -87,22 +87,47 @@
       .catch(function () { return []; });
   }
 
-  /* Prodotti mostrati nel mosaico della home e nella pagina Prodotti: prima le foto stock, poi quelle caricate dal pannello. */
+  /* Prodotti mostrati nel mosaico della home e nella pagina Prodotti: prima le foto di Instagram, poi quelle caricate dal pannello. */
+  /* Foto vere della pasticceria, prese dal profilo Instagram. Quadrate, in due misure. */
   var STOCK = [
-    ['torta', 'Torte su ordinazione', 'Torta a strati decorata con rose di panna'],
-    ['cornetti', 'Cornetti', 'Cornetti appena sfornati spolverati di zucchero a velo'],
-    ['cappuccino', 'Caffetteria', 'Cappuccino con latte art'],
-    ['panettone', 'Lievitati delle feste', 'Panettone tagliato con uvetta e canditi'],
-    ['pasticcini', 'Pasticceria mignon', 'Vassoio di pasticcini mignon decorati'],
-    ['colomba', 'Colomba di Pasqua', 'Colomba pasquale con glassa e mandorle'],
-    ['torta-mousse', 'Monoporzioni', 'Pasticcino alla mousse di limone con mora'],
-    ['cornetto', 'Cornetti salati', 'Cornetto salato su un piattino'],
-    ['espresso', 'Espresso', 'Espresso che scende dalla macchina'],
-    ['vetrina', 'La vetrina', 'Vetrina con torte e pasticcini'],
-    ['panettone-fetta', 'Panettone artigianale', 'Panettone artigianale aperto']
+    ["CDVTY3AAXXQ", "Cornetto all'italiana", "Cornetto all'italiana aperto a metà per mostrare la sfogliatura"],
+    ["CAhf8sggOso", "Pasticceria mignon", "Vetrina di pasticcini mignon e monoporzioni"],
+    ["CXTEazToPZM", "Panettone classico", "Fetta di panettone con uvetta e arancia semicandita"],
+    ["CQyt9QStvfR", "Semifreddo ciliegia e cioccolato", "Semifreddo glassato al cioccolato con ciliegie"],
+    ["C8gmRu7oe4r", "Torte su ordinazione", "Torta rosa con colatura, macaron e meringhe"],
+    ["DVDZa37CMdk", "Saccottino al cioccolato", "Saccottino con gocce di cioccolato tra cornetti appena sfornati"],
+    ["CDRjA_ngtmH", "Semifreddo fragole e vaniglia", "Semifreddo ad anello con fragole e ciuffi di crema"],
+    ["COSxqCjhdS_", "Lievitati del mattino", "Teglia di girelle, cornetti e brioche appena sfornati"],
+    ["C7CLxWOIInr", "Torta unicorno", "Torta decorata con un unicorno dalla criniera arcobaleno"],
+    ["CIdHlWZAJeH", "Tronchetto mirtillo e pistacchio", "Tronchetto natalizio al cioccolato decorato con mirtilli e foglie"],
+    ["CASCxCKASCS", "Vassoi di pasticcini", "Vassoio di pasticcini mignon assortiti"],
+    ["CtV-PjQIGoU", "Gelati stecco", "Gelati su stecco ricoperti di cioccolato e granella"],
+    ["CLKKrMTgmTy", "Torta alla frutta", "Torta con fragole, kiwi e frutti di bosco"],
+    ["C3ShCs8oNN-", "Cuori di San Valentino", "Monoporzioni a forma di cuore glassate in rosa, rosso e verde"],
+    ["CRrH1O-NLbT", "Semifreddo dulce de leche e mirtillo", "Semifreddo al cioccolato con mirtilli e decorazioni"],
+    ["CySY4S6IVc_", "Colazione salata", "Cornetti e panini salati farciti"],
+    ["CztrdEZofEB", "Panettoni a raffreddare", "Panettoni appesi a testa in giù a raffreddare"],
+    ["C6jVK1AoBhD", "Torta di laurea", "Torta bianca decorata con tocco e pergamena di laurea"],
+    ["CBqUV0olZdL", "Monoporzioni semifreddo", "Monoporzioni semifreddo a cupola, verdi, bianche e rosa"],
+    ["Cyp_v9UIIpt", "Mignon", "Pasticcini mignon colorati su fondo bianco"],
+    ["CIdF_-lAdIj", "Tronchetto lampone e vaniglia", "Tronchetto natalizio decorato con Babbo Natale e funghetti"],
+    ["DGDCbPLoqYY", "Torta di San Valentino", "Torta a forma di cuore decorata con fiori"],
+    ["Corcv_TotD1", "Cupcake", "Cupcake con crema rosa e azzurra"],
+    ["CQyp50RtHkt", "Semifreddo lampone e nocciola", "Semifreddo glassato bianco con decorazioni rosse"],
+    ["CHuf4e5AlCD", "Panettone in lavorazione", "Mani che lavorano l'impasto del panettone in laboratorio"],
+    ["C4PnnVbowFh", "Dolci per la Festa della donna", "Quattro tortine mimosa decorate con frutta e crema"],
+    ["ChoZRd7ovjr", "Torte di compleanno", "Torta ricoperta di scaglie di cioccolato con scritta di auguri"],
+    ["DC_VkYjoi1R", "Novità al banco", "Dolce al cioccolato spezzato a metà"],
+    ["CEypbN8Atc5", "Torte personalizzate", "Torta rettangolare decorata con perline e scritta di auguri"],
+    ["CJiZ8ZegY5x", "Torte per bambini", "Torta bianca con corno dorato e ciglia di unicorno"],
+    ["ChoZAYdI8W_", "Torta per il battesimo", "Torta rosa decorata con scarpette e scritta"],
+    ["CMFyrhIAgNv", "Semifreddi", "Monoporzioni semifreddo ricoperte di briciole di pan di spagna"],
+    ["DMxK1Sqo3lR", "Cupcake con cuori", "Cupcake con crema rosa e cuoricini"],
+    ["DFudbnKIYuI", "Torte su misura", "Torta rettangolare con griglia di cioccolato bianco"],
+    ["DHEQcgVIwb2", "Torte decorate", "Torta bianca decorata con perle e fiori rossi"]
   ].map(function (x) {
-    var b = BASE + 'assets/img/stock/' + x[0];
-    return { src: b + '-800.webp', srcset: b + '-800.webp 800w, ' + b + '-1600.webp 1600w', nome: x[1], alt: x[2] };
+    var b = BASE + 'assets/img/prodotti/' + x[0];
+    return { src: b + '-600.jpg', srcset: b + '-600.jpg 600w, ' + b + '-1080.jpg 1080w', nome: x[1], alt: x[2] };
   });
   function caricaProdotti() {
     return caricaFoto(200).then(function (caricate) {
