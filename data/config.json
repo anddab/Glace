@@ -113,5 +113,9 @@
     "feedUrl": "",
     "post": []
   },
-  "galleria": []
+  "galleria": [],
+  "avviso": {
+    "attivo": false,
+    "testo": ""
+  }
 }

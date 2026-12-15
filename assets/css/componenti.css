@@ -135,6 +135,10 @@ h1, h2, h3 { font-family: var(--font-titoli); font-weight: 700; letter-spacing: 
 .dove { display: flex; flex-wrap: wrap; gap: 16px; padding-bottom: 80px; }
 .dove__mappa { flex: 2 1 520px; min-height: 380px; border-radius: 28px; overflow: hidden; background: var(--sabbia-2); display: flex; align-items: center; justify-content: center; color: var(--testo-2); }
 .dove__mappa iframe { width: 100%; height: 100%; min-height: 380px; border: 0; }
+.dove__consenso { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 24px; max-width: 360px; }
+.dove__consenso svg { width: 36px; height: 36px; fill: none; stroke: var(--verde); stroke-width: 1.8; stroke-linejoin: round; }
+.dove__consenso strong { color: var(--inchiostro); font-size: 17px; }
+.dove__consenso small { font-size: 13px; line-height: 1.45; }
 .dove__info { flex: 1 1 320px; background: #fff; border: 1px solid var(--linea); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
 .dove__info p { margin: 0; }
 .dove__azioni { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
@@ -231,3 +235,6 @@ h1, h2, h3 { font-family: var(--font-titoli); font-weight: 700; letter-spacing: 
   .torna { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px 0 10px; border: 1px solid var(--linea); border-radius: var(--r-pill); background: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
   .torna svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 }
+
+/* Avviso stagionale in cima alla home */
+.avviso-stagione { margin: 0; background: var(--tinta); color: var(--verde-scuro); text-align: center; font-weight: 600; font-size: 15px; line-height: 1.45; padding: 12px var(--margine); }

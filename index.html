@@ -14,28 +14,118 @@
   <meta property="og:description" content="Cornetti caldi ogni mattina, torte su ordinazione e lievitati delle feste a Torre de' Passeri.">
   <meta property="og:image" content="https://anddab.github.io/Glace/assets/img/stock/cornetti-1600.webp">
   <meta property="og:locale" content="it_IT">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=8">
-  <link rel="stylesheet" href="assets/css/componenti.css?v=8">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=9">
+  <link rel="stylesheet" href="assets/css/componenti.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Bakery",
+    "@type": [
+      "Bakery",
+      "CafeOrCoffeeShop"
+    ],
     "name": "Pasticceria Glacé",
     "url": "https://anddab.github.io/Glace/",
     "logo": "https://anddab.github.io/Glace/assets/img/logo-glace.svg",
-    "image": "https://anddab.github.io/Glace/assets/img/stock/cornetti-1600.webp",
+    "image": [
+      "https://anddab.github.io/Glace/assets/img/stock/cornetti-1600.webp",
+      "https://anddab.github.io/Glace/assets/img/stock/torta-1600.webp",
+      "https://anddab.github.io/Glace/assets/img/stock/pasticcini-1600.webp",
+      "https://anddab.github.io/Glace/assets/img/stock/cappuccino-1600.webp"
+    ],
     "telephone": "+393456850525",
     "servesCuisine": "Pasticceria italiana",
-    "address": { "@type": "PostalAddress", "streetAddress": "Via G. Garibaldi 105", "postalCode": "65029", "addressLocality": "Torre de' Passeri", "addressRegion": "PE", "addressCountry": "IT" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Via G. Garibaldi 105",
+      "postalCode": "65029",
+      "addressLocality": "Torre de' Passeri",
+      "addressRegion": "PE",
+      "addressCountry": "IT"
+    },
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "06:00", "closes": "13:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "16:00", "closes": "19:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "07:00", "closes": "13:00" }
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "06:00",
+        "closes": "13:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "16:00",
+        "closes": "19:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "07:00",
+        "closes": "13:00"
+      }
     ],
-    "sameAs": ["https://www.instagram.com/pasticceriaglace/"]
+    "sameAs": [
+      "https://www.instagram.com/pasticceriaglace/"
+    ],
+    "description": "Pasticceria e caffetteria artigianale a Torre de' Passeri: cornetti sfornati ogni mattina, colazione al banco, torte su ordinazione, pasticceria mignon, panettoni e colombe.",
+    "priceRange": "€",
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Pasticceria+Glac%C3%A9+Via+G.+Garibaldi+105+Torre+de'+Passeri",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Prodotti",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Cornetti (classico, integrale, vegano)"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Torte su ordinazione"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Pasticceria mignon"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Panettone e colomba artigianali"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Caffetteria e colazione"
+          }
+        }
+      ]
+    },
+    "potentialAction": {
+      "@type": "OrderAction",
+      "name": "Prenota i cornetti su WhatsApp",
+      "target": "https://anddab.github.io/Glace/prenota.html"
+    }
   }
   </script>
 </head>
@@ -52,6 +142,7 @@
   </header>
 
   <main id="contenuto">
+    <p class="avviso-stagione" id="avviso" role="status" hidden></p>
     <section class="hero" id="hero">
       <nav class="nav" aria-label="Sezioni">
         <a href="#orari">Orari</a><a href="#servizi">Cosa facciamo</a><a href="prodotti.html">Prodotti</a><a href="chi-siamo.html">Chi siamo</a><a href="#instagram">Instagram</a><a href="#dove">Dove siamo</a>
@@ -100,7 +191,14 @@
     </section>
 
     <section class="contenitore dove" id="dove" aria-labelledby="tDove">
-      <div class="dove__mappa" id="mappa">Mappa · Via G. Garibaldi 105</div>
+      <div class="dove__mappa" id="mappa">
+        <div class="dove__consenso">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <strong>Via G. Garibaldi 105, Torre de' Passeri</strong>
+          <button class="btn btn--bianco" type="button" id="mostraMappa">Mostra la mappa</button>
+          <small>La mappa è di Google: aprendola, Google riceve il tuo indirizzo IP e può usare cookie.</small>
+        </div>
+      </div>
       <div class="dove__info">
         <h2 class="h-sezione" id="tDove">Dove siamo</h2>
         <p style="font-size:18px">Via G. Garibaldi 105<br>65029 Torre de' Passeri (PE)</p>
@@ -124,8 +222,8 @@
       <p class="piede__legale">© <span data-anno>2026</span> Pasticceria Glacé · [RAGIONE SOCIALE] · P.IVA [P.IVA] · Via G. Garibaldi 105, 65029 Torre de' Passeri (PE) · <a href="https://github.com/anddab/Glace/blob/main/assets/img/stock/CREDITI.md">Crediti foto</a></p>
     </div>
   </footer>
-  <script src="assets/js/dati.js?v=8"></script>
-  <script src="assets/js/home.js?v=8"></script>
-  <script src="assets/js/menu.js?v=8"></script>
+  <script src="assets/js/dati.js?v=9"></script>
+  <script src="assets/js/home.js?v=9"></script>
+  <script src="assets/js/menu.js?v=9"></script>
 </body>
 </html>

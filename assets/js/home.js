@@ -29,6 +29,13 @@
     $('settimana').innerHTML = html;
   }
 
+  /* Fascia in cima alla home, accesa e spenta dal pannello (es. "Panettoni disponibili") */
+  function avviso(cfg) {
+    var a = cfg.avviso || {}, testo = String(a.testo || '').trim();
+    if (!a.attivo || !testo) return;
+    $('avviso').textContent = testo; $('avviso').hidden = false;
+  }
+
   /* "Mar–Sab 06:00–13:00 · 16:00–19:00" raggruppando i giorni con gli stessi orari */
   function orariTesto(cfg) {
     var ordine = [2, 3, 4, 5, 6, 0, 1], gruppi = [];
@@ -43,16 +50,16 @@
     }).join('<br>');
   }
 
+  /* La mappa di Google si carica solo se il visitatore la chiede: prima nessun dato va a Google. */
   function mappa() {
-    var box = $('mappa');
-    var carica = function () {
-      box.innerHTML = '<iframe title="Mappa: Pasticceria Glacé, Via G. Garibaldi 105, Torre de\' Passeri" loading="lazy" referrerpolicy="no-referrer-when-downgrade" ' +
+    var b = $('mostraMappa'); if (!b) return;
+    b.addEventListener('click', function () {
+      $('mappa').innerHTML = '<iframe title="Mappa: Pasticceria Glacé, Via G. Garibaldi 105, Torre de\' Passeri" referrerpolicy="no-referrer-when-downgrade" ' +
         'src="https://maps.google.com/maps?q=' + encodeURIComponent("Via G. Garibaldi 105, 65029 Torre De' Passeri PE") + '&z=16&hl=it&output=embed"></iframe>';
-    };
-    if (!('IntersectionObserver' in window)) return carica();
-    var io = new IntersectionObserver(function (v) { if (v[0].isIntersecting) { io.disconnect(); carica(); } }, { rootMargin: '400px 0px' });
-    io.observe(box);
+      $('mappa').querySelector('iframe').focus();
+    });
   }
+
 
   /* Le foto caricate dal pannello prendono il posto di quelle stock nella griglia Instagram */
   function foto() {
@@ -94,7 +101,7 @@
   foto();
   mosaico();
   G.caricaConfig().then(function (cfg) {
-    stato(cfg); settimana(cfg); orariTesto(cfg);
+    stato(cfg); settimana(cfg); orariTesto(cfg); avviso(cfg);
     setInterval(function () { stato(cfg); }, 60000);
   }).catch(function () { $('stato').textContent = ''; });
 })();

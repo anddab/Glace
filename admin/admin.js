@@ -76,7 +76,8 @@
   function disegnaCampi() {
     document.querySelectorAll('[data-k]').forEach(function (el) {
       var v = get(cfg, el.dataset.k);
-      el.value = el.hasAttribute('data-lista') ? (v || []).join('\n') : (v == null ? '' : v);
+      if (el.type === 'checkbox') el.checked = !!v;
+      else el.value = el.hasAttribute('data-lista') ? (v || []).join('\n') : (v == null ? '' : v);
     });
   }
   document.addEventListener('input', function (e) {
@@ -84,6 +85,7 @@
     var v = el.value;
     if (el.hasAttribute('data-lista')) v = v.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
     else if (el.type === 'number' || el.tagName === 'SELECT') v = Number(v);
+    else if (el.type === 'checkbox') v = el.checked;
     set(cfg, el.dataset.k, v); segnaModificato();
   });
   document.addEventListener('change', function (e) {

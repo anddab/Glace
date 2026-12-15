@@ -10,7 +10,7 @@ Ogni elemento del codice deve esistere nel design system: se manca, prima si agg
 |---|---|
 | Logo | Logo reale vettorializzato: `assets/img/logo-glace.svg` (cerchio) e `assets/img/logo-glace-scritta.svg` (solo scritta) |
 | Colore | Verde del logo `#82BD41` per superfici e decori; `#477319` per pulsanti e link (contrasto 5,6:1 su bianco) |
-| Font | Bricolage Grotesque (titoli) + DM Sans (testi), da Google Fonts |
+| Font | Bricolage Grotesque (titoli) + DM Sans (testi), ospitati sul sito in `assets/fonts/` |
 | Prenotazione | Procedura in 3 passi (Cosa → Quando → Conferma) che apre WhatsApp con il messaggio pronto; il sito non salva i dati |
 | Pagine | Home, Prenota, Chi siamo, Admin |
 | Immagini | Foto stock gratuite con licenza libera (Wikimedia Commons) finché non arrivano quelle vere, con crediti in `assets/img/stock/CREDITI.md` |

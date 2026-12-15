@@ -7,12 +7,9 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#F5F0E8">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=8">
-  <link rel="stylesheet" href="../assets/css/componenti.css?v=8">
-  <link rel="stylesheet" href="admin.css?v=8">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=9">
+  <link rel="stylesheet" href="../assets/css/componenti.css?v=9">
+  <link rel="stylesheet" href="admin.css?v=9">
 </head>
 <body class="admin">
   <!-- Accesso -->
@@ -35,6 +32,7 @@
         <button type="button" data-scheda="orari" aria-current="page"><span>Orari e chiusure</span></button>
         <button type="button" data-scheda="foto"><span>Foto</span><span id="nFoto"></span></button>
         <button type="button" data-scheda="gusti"><span>Gusti e regole</span></button>
+        <button type="button" data-scheda="avviso"><span>Avviso</span></button>
       </nav>
       <div class="a-lato__fondo">
         <a href="../" target="_blank" rel="noopener">Vedi il sito</a>
@@ -65,6 +63,14 @@
         <div class="a-foto" id="listaFoto"></div>
       </section>
 
+      <section data-pannello="avviso" hidden>
+        <div class="a-testa"><div><h1>Avviso in home</h1><p class="testo-2">Una fascia verde in cima alla home, per stagioni e novità: panettoni, colombe, ferie.</p></div></div>
+        <div class="a-blocco">
+          <label class="a-riga" style="padding:16px 0"><input type="checkbox" class="interruttore" data-k="avviso.attivo"> Mostra l'avviso sul sito</label>
+          <label class="campo" style="padding-bottom:16px">Testo <small>Breve, massimo 140 caratteri. Es. "Panettoni artigianali disponibili: prenotali in negozio".</small><input data-k="avviso.testo" maxlength="140"></label>
+        </div>
+      </section>
+
       <section data-pannello="gusti" hidden>
         <div class="a-testa"><h1>Gusti e regole</h1></div>
         <div class="a-blocco a-griglia">
@@ -87,7 +93,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
-  <script src="../assets/js/dati.js?v=8"></script>
-  <script src="admin.js?v=8"></script>
+  <script src="../assets/js/dati.js?v=9"></script>
+  <script src="admin.js?v=9"></script>
 </body>
 </html>
