@@ -33,7 +33,7 @@
   // Chiusa con la X resta nascosta solo in questa scheda (sessionStorage); un testo nuovo ricompare comunque.
   function avviso(cfg) {
     var a = cfg.avviso || {}, testo = String(a.testo || '').trim(), CHIAVE = 'glace-avviso-chiuso';
-    if (!a.attivo || !testo) return;
+    if (!G.avvisoVisibile(a)) return;
     try { if (sessionStorage.getItem(CHIAVE) === testo) return; } catch (e) { /* storage bloccato: l'avviso si mostra */ }
     $('avvisoTesto').textContent = testo; $('avviso').hidden = false;
     $('chiudiAvviso').addEventListener('click', function () {

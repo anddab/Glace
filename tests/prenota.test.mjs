@@ -64,3 +64,12 @@ test('pescaAltro sceglie solo prodotti non già in vista', () => {
   for (const r of [0, 0.5, 0.99]) assert.equal(G.pescaAltro(lista, ['a', 'c'], () => r), 1);
   assert.equal(G.pescaAltro(lista, ['a', 'b', 'c']), -1);
 });
+
+test("l'avviso si spegne da solo il giorno della data di fine", () => {
+  const a = { attivo: true, testo: 'Panettoni disponibili', fine: '2026-12-27' };
+  assert.equal(G.avvisoVisibile(a, giorno('2026-12-26')), true);
+  assert.equal(G.avvisoVisibile(a, giorno('2026-12-27')), false);
+  assert.equal(G.avvisoVisibile({ ...a, fine: '' }, giorno('2027-06-01')), true);
+  assert.equal(G.avvisoVisibile({ ...a, attivo: false }, giorno('2026-12-01')), false);
+  assert.equal(G.avvisoVisibile({ ...a, testo: '  ' }, giorno('2026-12-01')), false);
+});

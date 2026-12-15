@@ -116,6 +116,7 @@
   "galleria": [],
   "avviso": {
     "attivo": false,
-    "testo": ""
+    "testo": "",
+    "fine": ""
   }
 }

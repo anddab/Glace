@@ -110,6 +110,13 @@
     });
   }
 
+  /* L'avviso si vede se è acceso, ha un testo e, se c'è una data di fine, quel giorno non è ancora arrivato. */
+  function avvisoVisibile(a, oggi) {
+    a = a || {};
+    if (!a.attivo || !String(a.testo || '').trim()) return false;
+    return !a.fine || ymd(oggi || new Date()) < a.fine;
+  }
+
   /* Indice di un prodotto non già in vista (confronto per src), -1 se non ce ne sono. */
   function pescaAltro(lista, inVista, rnd) {
     var liberi = [];
@@ -122,6 +129,6 @@
     GIORNI: GIORNI, GIORNI_BREVI: GIORNI_BREVI, MESI: MESI,
     esc: esc, pad: pad, ymd: ymd, minuti: minuti, hhmm: hhmm, oggi0: oggi0, piuGiorni: piuGiorni, fasce: fasce,
     infoGiorno: infoGiorno, statoAdesso: statoAdesso,
-    caricaConfig: caricaConfig, caricaFoto: caricaFoto, caricaProdotti: caricaProdotti, pescaAltro: pescaAltro
+    caricaConfig: caricaConfig, caricaFoto: caricaFoto, caricaProdotti: caricaProdotti, pescaAltro: pescaAltro, avvisoVisibile: avvisoVisibile
   };
 })();
