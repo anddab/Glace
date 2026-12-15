@@ -242,3 +242,24 @@ h1, h2, h3 { font-family: var(--font-titoli); font-weight: 700; letter-spacing: 
 .avviso-stagione__chiudi { flex: none; width: var(--tocco); height: var(--tocco); border: 0; border-radius: var(--r-pill); background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .avviso-stagione__chiudi:hover { background: rgba(53, 86, 18, .08); }
 .avviso-stagione__chiudi svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* Pagina Prodotti: foto a tutto schermo */
+.mosaico .apri { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.mosaico .apri:focus-visible { outline: 3px solid var(--verde); outline-offset: -3px; border-radius: var(--r-l); }
+.mosaico .apri + figcaption { pointer-events: none; }
+html:has(.visore[open]) { overflow: hidden; }
+.visore { border: 0; padding: 16px; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: transparent; color: #fff; }
+.visore::backdrop { background: rgba(20, 18, 15, .94); }
+.visore[open] { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.visore figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 0; }
+.visore img { max-width: min(100%, 1080px); max-height: calc(100dvh - 120px); width: auto; height: auto; border-radius: var(--r-l); }
+.visore figcaption { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; font-weight: 600; }
+.visore figcaption small { font-weight: 400; opacity: .7; }
+.visore .tondo { background: rgba(255, 255, 255, .14); color: #fff; }
+.visore .tondo:hover { background: rgba(255, 255, 255, .26); }
+.visore__chiudi { position: absolute; top: 16px; right: 16px; }
+@media (max-width: 600px) {
+  .visore[open] { grid-template-columns: minmax(0, 1fr); padding: 72px 12px 96px; }
+  .visore__prec, .visore__succ { position: absolute; bottom: 28px; }
+  .visore__prec { left: calc(50% - 60px); } .visore__succ { right: calc(50% - 60px); }
+}
